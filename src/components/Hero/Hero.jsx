@@ -1,175 +1,124 @@
-import { useState, useEffect } from 'react'
-import './Hero.css'
 
-import hero1 from '../../assets/hero1.jpg'
-import hero2 from '../../assets/hero2.jpg'
-import hero3 from '../../assets/hero3.jpg'
-import hero4 from '../../assets/hero4.jpg'
-import hero5 from '../../assets/hero5.jpg'
-import hero6 from '../../assets/hero6.jpg'
+import React, { useEffect, useState } from "react";
+import "./Hero.css";
 
-const slides = [
-  {
-    id: 1,
-    src: hero1,
-    alt: 'Kothari Studio — creative portrait photography',
-  },
-  {
-    id: 2,
-    src: hero2,
-    alt: 'Kothari Studio — professional model photography',
-  },
-  {
-    id: 3,
-    src: hero3,
-    alt: 'Kothari Studio — product photography',
-  },
-  {
-    id: 4,
-    src: hero4,
-    alt: 'Kothari Studio — fashion and lifestyle photography',
-  },
-  {
-    id: 5,
-    src: hero5,
-    alt: 'Kothari Studio — event photography',
-  },
-  {
-    id: 6,
-    src: hero6,
-    alt: 'Kothari Studio — creative brand photography',
-  },
-]
+import hero1 from "../../assets/hero1.jpg";
+import hero2 from "../../assets/hero2.jpg";
+import hero3 from "../../assets/hero3.jpg";
+import hero4 from "../../assets/hero4.jpg";
+import hero5 from "../../assets/hero5.jpg";
+import hero6 from "../../assets/hero6.jpg";
 
-const INTERVAL = 5000
+const heroImages = [
+  hero1,
+  hero2,
+  hero3,
+  hero4,
+  hero5,
+  hero6,
+];
 
-export default function Hero() {
-  const [current, setCurrent] = useState(0)
-  const [paused, setPaused] = useState(false)
+export default function Hero({
+  eyebrow,
+  title,
+  subtitle,
+  height = 560,
+}) {
+  const [current, setCurrent] = useState(0);
 
+  // Auto change every 5 seconds
   useEffect(() => {
-    if (paused) return
+    if (heroImages.length <= 1) return;
 
-    const id = setInterval(() => {
-      setCurrent((c) => (c + 1) % slides.length)
-    }, INTERVAL)
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
 
-    return () => clearInterval(id)
-  }, [paused])
+    return () => clearInterval(timer);
+  }, []);
 
-  const goTo = (i) => {
-    setCurrent(i)
-    setPaused(true)
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % heroImages.length);
+  };
 
-    setTimeout(() => {
-      setPaused(false)
-    }, INTERVAL * 2)
-  }
+  const prevSlide = () => {
+    setCurrent(
+      (prev) => (prev - 1 + heroImages.length) % heroImages.length
+    );
+  };
 
   return (
-    <section
-      className="hero"
-      aria-label="Kothari Studio photography slideshow"
-    >
-
-      {/* =========================================
-          Slides
-          ========================================= */}
-      <div className="hero__slides">
-        {slides.map((slide, i) => (
+    <div className="hero-wrapper">
+      {/* Image */}
+      <div className="hero" style={{ height }}>
+        {/* Stacked slides for smooth crossfade */}
+        {heroImages.map((image, index) => (
           <div
-            key={slide.id}
-            className={`hero__slide${
-              i === current
-                ? ' hero__slide--active'
-                : ''
-            }`}
-            aria-hidden={i !== current}
-          >
-            <img
-              src={slide.src}
-              alt={slide.alt}
-              className="hero__slide-img"
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* =========================================
-          Dark Overlay
-          ========================================= */}
-      <div
-        className="hero__overlay"
-        aria-hidden="true"
-      />
-
-      {/* =========================================
-          Hero Content
-          ========================================= */}
-      <div className="hero__content">
-
-        <p className="hero__eyebrow">
-          Freelance Photographer • Creative • Visual Storyteller
-        </p>
-
-        <h1 className="hero__heading">
-          Creating Images
-          <br />
-          That Make An Impact
-        </h1>
-
-        <p className="hero__description">
-          From portraits and model shoots to product photography,
-          fashion, brands, and events — I create bold, authentic,
-          and visually striking photographs that bring your ideas
-          to life.
-        </p>
-
-        <a
-          href="#contact"
-          className="btn btn-light hero__cta"
-        >
-          Let’s Work Together
-        </a>
-
-      </div>
-
-      {/* =========================================
-          Slide Navigation Dots
-          ========================================= */}
-      <div
-        className="hero__dots"
-        role="tablist"
-        aria-label="Photography portfolio slides"
-      >
-        {slides.map((slide, i) => (
-          <button
-            key={slide.id}
-            type="button"
-            className={`hero__dot${
-              i === current
-                ? ' hero__dot--active'
-                : ''
-            }`}
-            onClick={() => goTo(i)}
-            role="tab"
-            aria-selected={i === current}
-            aria-label={`Go to slide ${i + 1}`}
+            key={image}
+            className="hero__slide"
+            style={{
+              backgroundImage: `
+                linear-gradient(
+                  180deg,
+                  rgba(0,0,0,0.25),
+                  rgba(0,0,0,0.4)
+                ),
+                url(${image})
+              `,
+              opacity: index === current ? 1 : 0,
+            }}
           />
         ))}
+
+        {(eyebrow || title || subtitle) && (
+          <div className="hero__content">
+            {eyebrow && (
+              <div className="hero__eyebrow">{eyebrow}</div>
+            )}
+
+            {title && (
+              <h1 className="hero__title">{title}</h1>
+            )}
+
+            {subtitle && (
+              <p className="hero__subtitle">{subtitle}</p>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* =========================================
-          Scroll Hint
-          ========================================= */}
-      <div
-        className="hero__scroll-hint"
-        aria-hidden="true"
-      >
-        <span className="hero__scroll-line" />
-      </div>
+      {/* Controls bar */}
+      {heroImages.length > 1 && (
+        <div className="hero__controls">
+          <button
+            className="hero__arrow hero__arrow--left"
+            onClick={prevSlide}
+            aria-label="Previous image"
+          >
+            ←
+          </button>
 
-    </section>
-  )
+          <div className="hero__counter">
+            <span className="hero__line" />
+
+            <span>
+              {String(current + 1).padStart(2, "0")} /{" "}
+              {String(heroImages.length).padStart(2, "0")}
+            </span>
+
+            <span className="hero__line" />
+          </div>
+
+          <button
+            className="hero__arrow hero__arrow--right"
+            onClick={nextSlide}
+            aria-label="Next image"
+          >
+            →
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
+

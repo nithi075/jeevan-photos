@@ -1,11 +1,19 @@
-/* App-level layout */
-.app {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  overflow-x: hidden;
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap");
+
+* {
+  box-sizing: border-box;
 }
 
-main {
-  flex: 1;
+body {
+  margin: 0;
+}
+
+.app {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  color: #1c1c18;
+  background: #eeece3;
+}
+
+.app__page-wrap {
+  position: relative;
 }

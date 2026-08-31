@@ -1,0 +1,127 @@
+.about__intro {
+  background: #eeece3;
+  padding: 70px 40px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about__intro-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #444;
+}
+
+.about__intro-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+.about__vision {
+  background: #4d5b3e;
+  padding: 70px 40px;
+}
+
+.about__vision-heading {
+  text-align: center;
+  color: #cfd6c4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 46px;
+}
+
+.about__vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.about__vision-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.about__vision-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.about__grid {
+  background: #eeece3;
+  padding: 70px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about__grid-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #1c1c18;
+  margin-bottom: 8px;
+}
+
+.about__grid-desc {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .about__intro,
+  .about__vision-grid {
+    grid-template-columns: 1fr;
+  }
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.about__hero-content {
+  text-align: center;
+  padding: 35px 20px 40px;
+}
+
+.about__hero-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.about__hero-subtitle {
+  margin: 12px auto 0;
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .about__hero-title {
+    font-size: 32px;
+  }
+
+  .about__hero-content {
+    padding: 28px 20px 35px;
+  }
+}

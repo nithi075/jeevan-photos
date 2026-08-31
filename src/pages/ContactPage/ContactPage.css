@@ -1,0 +1,60 @@
+.contact__wrap {
+  background: #eeece3;
+  padding: 70px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.contact__image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.contact__heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  color: #1c1c18;
+  margin-bottom: 14px;
+}
+
+.contact__text {
+  font-size: 13.5px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.contact__sent {
+  font-size: 14px;
+  color: #4d5b3e;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact__input,
+.contact__textarea {
+  padding: 14px;
+  border: none;
+  background: #e2dfd3;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.contact__textarea {
+  resize: vertical;
+}
+
+@media (max-width: 768px) {
+  .contact__wrap {
+    grid-template-columns: 1fr;
+  }
+}
