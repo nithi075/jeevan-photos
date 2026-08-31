@@ -1,0 +1,559 @@
+/* =========================================================
+   DESKTOP HEADER
+========================================================= */
+
+.site-header {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 24px 40px;
+
+  color: #fff;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.site-header__logo {
+  background: none;
+  border: none;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-style: italic;
+
+  font-size: 22px;
+
+  color: #fff;
+}
+
+
+/* =========================================================
+   DESKTOP NAV
+========================================================= */
+
+.site-header__nav {
+  display: flex;
+
+  align-items: center;
+
+  gap: 28px;
+
+  flex-wrap: wrap;
+}
+
+
+.site-header__link {
+  position: relative;
+
+  background: none;
+  border: none;
+
+  padding: 0 0 4px;
+
+  cursor: pointer;
+
+  color: #fff;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+
+.site-header__link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: #fff;
+
+  transition: width 0.25s ease;
+}
+
+
+.site-header__link:hover::after {
+  width: 100%;
+}
+
+
+.site-header__link--active::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   MOBILE HAMBURGER
+========================================================= */
+
+.site-header__hamburger {
+  display: none;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 2px;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 4px;
+}
+
+
+.site-header__hamburger span {
+  display: block;
+
+  width: 15px;
+  height: 1.5px;
+
+  background: #777;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.mobile-menu {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 200;
+
+  background: #eeece3;
+
+  visibility: hidden;
+
+  opacity: 0;
+
+  transform: translateX(100%);
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.25s ease,
+    visibility 0.35s ease;
+
+  box-sizing: border-box;
+
+  padding:
+    60px 20px 30px;
+}
+
+
+.mobile-menu--open {
+  visibility: visible;
+
+  opacity: 1;
+
+  transform: translateX(0);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.mobile-menu__close {
+  position: absolute;
+
+  top: 4px;
+  right: 17px;
+
+  width: 25px;
+  height: 25px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 25px;
+
+  font-weight: 200;
+
+  line-height: 25px;
+
+  color: #555;
+}
+
+
+/* =========================================================
+   MOBILE NAV
+========================================================= */
+
+.mobile-menu__nav {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 9px;
+}
+
+
+.mobile-menu__link {
+  padding: 0;
+
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  color: #171717;
+
+  font-family:
+    "Montserrat",
+    Arial,
+    sans-serif;
+
+  font-size: 15px;
+
+  font-weight: 400;
+
+  line-height: 1.35;
+
+  text-align: left;
+}
+
+
+.mobile-menu__link:hover {
+  opacity: 0.6;
+}
+
+
+.mobile-menu__link--active {
+  text-decoration: underline;
+
+  text-underline-offset: 3px;
+}
+
+
+/* =========================================================
+   SOCIAL ICONS
+========================================================= */
+
+.mobile-menu__socials {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 23px;
+}
+
+
+.mobile-menu__social {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 6px;
+
+  color: #fff;
+
+  text-decoration: none;
+}
+
+
+.mobile-menu__social svg {
+  width: 14px;
+  height: 14px;
+
+  display: block;
+}
+
+
+.mobile-menu__social:hover {
+  opacity: 0.8;
+}
+
+
+.mobile-menu__social--whatsapp {
+  background: #25d366;
+}
+
+
+.mobile-menu__social--instagram {
+  background: #f0703c;
+}
+
+
+.mobile-menu__social--youtube {
+  background: #111;
+}
+
+
+.mobile-menu__social--pinterest {
+  background: #e0472a;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  /* Header becomes cream */
+  .site-header {
+    position: absolute;
+
+    top: 0;
+    left: 5px;
+    right: 5px;
+
+    height: 49px;
+
+    padding:
+      0 16px;
+
+    background: #eeece3;
+
+    color: #1c1c18;
+
+    box-sizing: border-box;
+  }
+
+
+  /* Mobile logo */
+  .site-header__logo {
+    color: #c58b62;
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    font-family:
+      "Playfair Display",
+      Georgia,
+      serif;
+
+    font-style: italic;
+  }
+
+
+  /* Hide desktop nav */
+  .site-header__nav {
+    display: none;
+  }
+
+
+  /* Show hamburger */
+  .site-header__hamburger {
+    display: flex;
+  }
+
+
+  /* When menu opens, hide header behind menu */
+  .site-header--menu-open {
+    background: transparent;
+
+    pointer-events: none;
+  }
+
+
+  .site-header--menu-open
+  .site-header__logo {
+    opacity: 0;
+  }
+
+
+  .site-header--menu-open
+  .site-header__hamburger {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .site-header {
+    height: 49px;
+
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+
+  .site-header__logo {
+    font-size: 17px;
+  }
+
+
+  .mobile-menu {
+    padding-left: 20px;
+    padding-top: 60px;
+  }
+
+
+  .mobile-menu__link {
+    font-size: 15px;
+  }
+}
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  /* Header becomes cream, full width fixed */
+  .site-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 50px;
+
+    padding: 0 18px;
+
+    background: #eeece3;
+
+    color: #1c1c18;
+
+    box-sizing: border-box;
+  }
+
+
+  /* Mobile logo */
+  .site-header__logo {
+    color: #c58b62;
+
+    font-size: 19px;
+
+    line-height: 1;
+
+    font-family:
+      "Playfair Display",
+      Georgia,
+      serif;
+
+    font-style: italic;
+  }
+
+
+  /* Hide desktop nav */
+  .site-header__nav {
+    display: none;
+  }
+
+
+  /* Show hamburger */
+  .site-header__hamburger {
+    display: flex;
+  }
+
+
+  .site-header__hamburger span {
+    width: 20px;
+    height: 1.6px;
+    background: #6b6b66;
+  }
+
+
+  /* When menu opens, hide header behind menu */
+  .site-header--menu-open {
+    background: transparent;
+
+    pointer-events: none;
+  }
+
+
+  .site-header--menu-open
+  .site-header__logo {
+    opacity: 0;
+  }
+
+
+  .site-header--menu-open
+  .site-header__hamburger {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .site-header {
+    height: 48px;
+
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+
+  .site-header__logo {
+    font-size: 17px;
+  }
+
+
+  .mobile-menu {
+    padding-left: 20px;
+    padding-top: 60px;
+  }
+
+
+  .mobile-menu__link {
+    font-size: 15px;
+  }
+}
