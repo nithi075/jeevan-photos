@@ -1,41 +1,321 @@
+
+/* =========================================================
+   FOOTER MAIN
+========================================================= */
+
 .footer__main {
-  background: #3c4830;
+  background: #29564E;
+
   color: #e9e7dd;
-  padding: 56px 40px;
+
+  padding: 70px 40px;
+
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  gap: 32px;
+
+  grid-template-columns:
+    1.3fr
+    1fr
+    1fr
+    1fr;
+
+  gap: 42px;
+
+  overflow: hidden;
 }
+
+
+/* =========================================================
+   FOOTER TITLE
+========================================================= */
 
 .footer__title {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 30px;
+
+  font-size: clamp(27px, 3vw, 34px);
+
+  line-height: 1.2;
+
+  font-weight: 400;
+
+  margin: 0;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
 }
+
+.footer__title:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER LABEL
+========================================================= */
 
 .footer__label {
   font-size: 11px;
-  letter-spacing: 0.1em;
+
+  letter-spacing: 0.12em;
+
   text-transform: uppercase;
+
   opacity: 0.7;
-  margin-bottom: 10px;
+
+  margin: 0 0 11px;
+
+  line-height: 1.4;
 }
 
+
+/* =========================================================
+   FOOTER LINKS
+========================================================= */
+
 .footer__link {
+  display: inline-block;
+
   font-size: 14px;
+
+  line-height: 1.7;
+
   text-decoration: underline;
+
+  text-decoration-thickness: 1px;
+
+  text-underline-offset: 3px;
+
   color: inherit;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
+
+.footer__link:hover {
+  opacity: 0.6;
+
+  transform: translateX(4px);
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
 
 .footer__bottom {
   background: #eeece3;
+
   text-align: center;
-  padding: 22px 0;
+
+  padding: 24px 20px;
+
   font-size: 12px;
+
+  line-height: 1.6;
+
   color: #666;
+
+  border-top: 1px solid rgba(28, 28, 24, 0.06);
 }
 
-@media (max-width: 768px) {
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.footer__reveal {
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer__reveal.is-visible {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+
+/* LEFT REVEAL */
+
+.footer__reveal-left {
+  opacity: 0;
+
+  transform: translateX(-35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer__reveal-left.is-visible {
+  opacity: 1;
+
+  transform: translateX(0);
+}
+
+
+/* RIGHT REVEAL */
+
+.footer__reveal-right {
+  opacity: 0;
+
+  transform: translateX(35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer__reveal-right.is-visible {
+  opacity: 1;
+
+  transform: translateX(0);
+}
+
+
+/* =========================================================
+   STAGGER
+========================================================= */
+
+.footer__delay-1 {
+  transition-delay: 0.1s;
+}
+
+.footer__delay-2 {
+  transition-delay: 0.2s;
+}
+
+.footer__delay-3 {
+  transition-delay: 0.3s;
+}
+
+.footer__delay-4 {
+  transition-delay: 0.4s;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
   .footer__main {
     grid-template-columns: 1fr 1fr;
+
+    padding: 60px 30px;
+
+    gap: 38px 30px;
+  }
+
+  .footer__title {
+    font-size: 29px;
   }
 }
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .footer__main {
+    grid-template-columns: 1fr;
+
+    padding: 52px 20px;
+
+    gap: 32px;
+  }
+
+  .footer__title {
+    font-size: 28px;
+  }
+
+  .footer__label {
+    font-size: 10px;
+
+    margin-bottom: 8px;
+  }
+
+  .footer__link {
+    font-size: 13px;
+  }
+
+  .footer__bottom {
+    padding: 20px 15px;
+
+    font-size: 11px;
+  }
+
+
+  /* Mobile reveal */
+
+  .footer__reveal-left,
+  .footer__reveal-right {
+    transform: translateY(25px);
+  }
+
+  .footer__reveal-left.is-visible,
+  .footer__reveal-right.is-visible {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .footer__main {
+    padding: 45px 15px;
+
+    gap: 28px;
+  }
+
+  .footer__title {
+    font-size: 25px;
+  }
+
+  .footer__link {
+    font-size: 12.5px;
+  }
+
+  .footer__bottom {
+    padding: 18px 12px;
+
+    font-size: 10.5px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer__reveal,
+  .footer__reveal-left,
+  .footer__reveal-right {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+  }
+
+  .footer__link,
+  .footer__title {
+    transition: none;
+  }
+}
+

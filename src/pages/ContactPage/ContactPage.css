@@ -1,60 +1,615 @@
+
+/* =========================================================
+   CONTACT PAGE
+   Jeevan Fine Art Photography
+   Premium Responsive Styling
+   ========================================================= */
+
+
+/* =========================
+   Main Wrapper
+   ========================= */
+
 .contact__wrap {
   background: #eeece3;
-  padding: 70px 40px;
+
+  padding: 90px 40px;
+
   display: grid;
+
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  max-width: 1000px;
+
+  gap: clamp(40px, 6vw, 75px);
+
+  width: min(100%, 1100px);
+
   margin: 0 auto;
+
+  box-sizing: border-box;
+
+  align-items: center;
+
+  overflow: hidden;
 }
+
+
+/* =========================
+   Image
+   ========================= */
+
+.contact__image-wrap {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+}
+
 
 .contact__image {
+  display: block;
+
   width: 100%;
-  height: 420px;
+
+  height: 500px;
+
   object-fit: cover;
+
+  transform: scale(1.02);
+
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+.contact__image-wrap:hover .contact__image {
+  transform: scale(1.06);
+}
+
+
+/* =========================
+   Contact Content
+   ========================= */
+
+.contact__content {
+  animation:
+    contactFadeUp 0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+
+.contact__eyebrow {
+  display: block;
+
+  margin-bottom: 15px;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+
+  color: #7b806f;
+
+  font-weight: 500;
+}
+
+
+/* =========================
+   Heading
+   ========================= */
 
 .contact__heading {
-  font-family: "Playfair Display", Georgia, serif;
+  margin: 0 0 16px;
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
   font-weight: 400;
-  font-size: 26px;
+
+  font-size: clamp(30px, 3.2vw, 40px);
+
+  line-height: 1.2;
+
   color: #1c1c18;
-  margin-bottom: 14px;
 }
+
+
+/* =========================
+   Description
+   ========================= */
 
 .contact__text {
+  max-width: 500px;
+
+  margin: 0 0 28px;
+
   font-size: 13.5px;
+
   color: #555;
-  line-height: 1.7;
-  margin-bottom: 24px;
+
+  line-height: 1.85;
 }
 
+
+/* =========================
+   Sent Message
+   ========================= */
+
 .contact__sent {
-  font-size: 14px;
-  color: #4d5b3e;
+  margin: 0 0 20px;
+
+  padding: 13px 16px;
+
+  background: rgba(77, 91, 62, 0.08);
+
+  border-left: 2px solid#29564E;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  color:#29564E;
+
+  animation:
+    contactMessage 0.5s
+    ease both;
 }
+
+
+/* =========================
+   Form
+   ========================= */
 
 .contact__form {
   display: flex;
+
   flex-direction: column;
-  gap: 12px;
+
+  gap: 13px;
+
+  width: 100%;
 }
+
+
+/* =========================
+   Inputs
+   ========================= */
 
 .contact__input,
 .contact__textarea {
-  padding: 14px;
-  border: none;
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 15px 16px;
+
+  border: 1px solid transparent;
+
+  border-radius: 0;
+
+  outline: none;
+
   background: #e2dfd3;
+
+  color: #1c1c18;
+
   font-size: 13px;
+
   font-family: inherit;
+
+  line-height: 1.5;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: #777;
+
+  opacity: 0.8;
+}
+
+
+/* Focus */
+
+.contact__input:focus,
+.contact__textarea:focus {
+  background: #e9e6db;
+
+  border-color: rgba(77, 91, 62, 0.45);
+
+  box-shadow:
+    0 0 0 3px rgba(77, 91, 62, 0.06);
+}
+
+
+/* =========================
+   Textarea
+   ========================= */
+
 .contact__textarea {
+  min-height: 145px;
+
   resize: vertical;
 }
 
+
+/* =========================
+   Submit Button
+   ========================= */
+
+.contact__button {
+  width: 100%;
+
+  padding: 15px 22px;
+
+  border: 1px solid#29564E;
+
+  border-radius: 0;
+
+  background:#29564E;
+
+  color: #fff;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.contact__button:hover {
+  background: #3d4932;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(28, 28, 24, 0.12);
+}
+
+
+.contact__button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   Form Fields Animation
+   ========================= */
+
+.contact__form .contact__input,
+.contact__form .contact__textarea,
+.contact__form .contact__button {
+  opacity: 0;
+
+  animation:
+    contactFieldReveal 0.7s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+
+.contact__form .contact__input:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+
+.contact__form .contact__input:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+
+.contact__form .contact__input:nth-child(3) {
+  animation-delay: 0.29s;
+}
+
+
+.contact__form .contact__textarea {
+  animation-delay: 0.36s;
+}
+
+
+.contact__form .contact__button {
+  animation-delay: 0.43s;
+}
+
+
+/* =========================================================
+   Keyframes
+   ========================================================= */
+
+@keyframes contactFadeUp {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes contactFieldReveal {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes contactMessage {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   Large Desktop
+   ========================================================= */
+
+@media (min-width: 1440px) {
+
+  .contact__wrap {
+    padding: 110px 55px;
+
+    gap: 90px;
+
+    width: min(100%, 1200px);
+  }
+
+
+  .contact__image {
+    height: 560px;
+  }
+
+
+  .contact__heading {
+    font-size: 44px;
+  }
+
+
+  .contact__text {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   Laptop / Desktop
+   ========================================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+  .contact__wrap {
+    padding: 75px 30px;
+
+    gap: 45px;
+  }
+
+
+  .contact__image {
+    height: 440px;
+  }
+
+
+  .contact__heading {
+    font-size: 34px;
+  }
+
+}
+
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+
 @media (max-width: 768px) {
+
   .contact__wrap {
     grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding: 70px 30px;
   }
+
+
+  .contact__image {
+    height: 430px;
+  }
+
+
+  .contact__content {
+    max-width: 650px;
+
+    margin: 0 auto;
+  }
+
+
+  .contact__text {
+    max-width: 100%;
+  }
+
 }
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .contact__wrap {
+    padding: 55px 20px;
+
+    gap: 35px;
+  }
+
+
+  .contact__image {
+    height: 350px;
+  }
+
+
+  .contact__heading {
+    font-size: 30px;
+
+    margin-bottom: 14px;
+  }
+
+
+  .contact__text {
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin-bottom: 24px;
+  }
+
+
+  .contact__input,
+  .contact__textarea {
+    padding: 14px;
+
+    font-size: 13px;
+  }
+
+
+  .contact__textarea {
+    min-height: 130px;
+  }
+
+
+  .contact__button {
+    padding: 15px 20px;
+
+    font-size: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   Small Mobile
+   ========================================================= */
+
+@media (max-width: 375px) {
+
+  .contact__wrap {
+    padding: 45px 16px;
+
+    gap: 30px;
+  }
+
+
+  .contact__image {
+    height: 300px;
+  }
+
+
+  .contact__heading {
+    font-size: 27px;
+  }
+
+
+  .contact__text {
+    font-size: 12.5px;
+  }
+
+
+  .contact__input,
+  .contact__textarea {
+    padding: 13px;
+
+    font-size: 12px;
+  }
+
+
+  .contact__textarea {
+    min-height: 120px;
+  }
+
+}
+
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact__content,
+  .contact__form .contact__input,
+  .contact__form .contact__textarea,
+  .contact__form .contact__button,
+  .contact__sent {
+    animation: none;
+
+    opacity: 1;
+  }
+
+
+  .contact__image {
+    transition: none;
+  }
+
+
+  .contact__image-wrap:hover .contact__image {
+    transform: none;
+  }
+
+
+  .contact__button {
+    transition: none;
+  }
+
+}
+

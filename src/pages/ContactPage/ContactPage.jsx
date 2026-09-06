@@ -1,8 +1,19 @@
+
 import React, { useState } from "react";
 import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
-import { img } from "../../data/theme";
 import "./ContactPage.css";
+
+// Hero Images
+import hero1 from "../../assets/hero1.jpg";
+import hero2 from "../../assets/hero2.jpg";
+import hero3 from "../../assets/hero3.jpg";
+import hero4 from "../../assets/hero4.jpg";
+import hero5 from "../../assets/hero5.jpg";
+import hero6 from "../../assets/hero6.jpg";
+
+// Contact Image
+import contactImage from "../../assets/contact.jpg";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -15,22 +26,23 @@ export default function ContactPage() {
 
   return (
     <div>
-      {/* Plain 6 Image Hero Slider */}
+      {/* Hero Slider */}
       <Hero
         seeds={[
-          "contact-hero-1",
-          "contact-hero-2",
-          "contact-hero-3",
-          "contact-hero-4",
-          "contact-hero-5",
-          "contact-hero-6",
+          hero1,
+          hero2,
+          hero3,
+          hero4,
+          hero5,
+          hero6,
         ]}
         height={420}
       />
 
+      {/* Contact Section */}
       <div className="contact__wrap">
         <img
-          src={img("contact-cat", 500, 500)}
+          src={contactImage}
           alt="Contact"
           className="contact__image"
         />
@@ -59,6 +71,7 @@ export default function ContactPage() {
               className="contact__form"
             >
               <input
+                type="text"
                 placeholder="Your name"
                 value={form.name}
                 onChange={(e) =>
@@ -71,6 +84,7 @@ export default function ContactPage() {
               />
 
               <input
+                type="text"
                 placeholder="Your phone or email"
                 value={form.contact}
                 onChange={(e) =>
@@ -97,7 +111,7 @@ export default function ContactPage() {
 
               <Btn
                 style={{
-                  background: "#4d5b3e",
+                  background: "#29564E",
                   color: "#fff",
                   alignSelf: "flex-start",
                 }}
@@ -112,3 +126,4 @@ export default function ContactPage() {
     </div>
   );
 }
+
