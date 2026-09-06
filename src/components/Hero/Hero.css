@@ -1,151 +1,654 @@
-/* =========================
-   Wrapper
-========================= */
+
+/* =========================================================
+   HERO WRAPPER
+   ========================================================= */
 
 .hero-wrapper {
   width: 100%;
+  position: relative;
+  overflow: hidden;
 }
 
 
-/* =========================
-   Hero Image
-========================= */
+/* =========================================================
+   HERO IMAGE / SLIDER
+   ========================================================= */
 
 .hero {
   position: relative;
+
   width: 100%;
+
+  /*
+    Responsive height:
+    Desktop  -> around 600px
+    Tablet   -> around 500px
+    Mobile   -> around 430px
+  */
+  min-height: 600px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   overflow: hidden;
+
+  background: #1c1c18;
 }
+
 
 .hero__slide {
   position: absolute;
+
   inset: 0;
 
+  width: 100%;
+  height: 100%;
+
   background-size: cover;
-  background-position: center;
+
+  /*
+    Center keeps the main subject visible.
+    Change to center top if your images have
+    important subjects near the top.
+  */
+  background-position: center center;
+
   background-repeat: no-repeat;
 
   opacity: 0;
 
-  transition: opacity 1.2s ease-in-out;
+  transition:
+    opacity 1.2s ease-in-out,
+    transform 6s ease;
+
+  transform: scale(1.02);
+
+  z-index: 0;
 }
+
+
+/*
+  If your active slide gets this class
+*/
+.hero__slide.active {
+  opacity: 1;
+
+  transform: scale(1);
+}
+
+
+/* =========================================================
+   DARK OVERLAY
+   ========================================================= */
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.20),
+      rgba(0, 0, 0, 0.42)
+    );
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
 
 .hero__content {
   position: relative;
+
   z-index: 2;
+
+  width: min(90%, 760px);
+
   text-align: center;
+
   color: #fff;
-  padding: 0 24px;
+
+  padding: 40px 24px;
+
+  margin: 0 auto;
 }
+
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
 
 .hero__eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  display: block;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.22em;
+
   text-transform: uppercase;
+
   opacity: 0.85;
-  margin-bottom: 10px;
+
+  margin-bottom: 18px;
 }
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
 
 .hero__title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
   font-weight: 400;
-  font-size: 40px;
-  max-width: 620px;
+
+  /*
+    Responsive typography using clamp.
+    Minimum: 30px
+    Preferred: 4vw
+    Maximum: 52px
+  */
+  font-size: clamp(30px, 4vw, 52px);
+
+  line-height: 1.15;
+
+  letter-spacing: -0.01em;
+
+  width: 100%;
+
+  max-width: 720px;
+
   margin: 0 auto;
-  line-height: 1.2;
 }
 
+
+/* =========================================================
+   SUBTITLE
+   ========================================================= */
+
 .hero__subtitle {
-  max-width: 480px;
-  margin: 14px auto 0;
-  font-size: 14px;
-  line-height: 1.7;
+  width: 100%;
+
+  max-width: 580px;
+
+  margin: 20px auto 0;
+
+  font-size: clamp(13px, 1.3vw, 15px);
+
+  line-height: 1.75;
+
+  letter-spacing: 0.01em;
+
   opacity: 0.9;
 }
 
 
-/* =========================
-   Controls Bar (below image)
-========================= */
+/* =========================================================
+   CONTROLS BAR
+   ========================================================= */
 
 .hero__controls {
+  width: 100%;
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   background: #eeece3;
 
-  padding: 16px 32px;
+  padding:
+    17px
+    clamp(20px, 4vw, 48px);
+
+  box-sizing: border-box;
 }
+
+
+/* =========================================================
+   ARROWS
+   ========================================================= */
 
 .hero__arrow {
   border: none;
+
   background: transparent;
 
   color: #333;
 
-  font-size: 18px;
+  font-size: 20px;
+
+  line-height: 1;
+
   cursor: pointer;
 
-  padding: 4px 8px;
+  padding: 7px 10px;
+
+  min-width: 40px;
+  min-height: 40px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
+
 .hero__arrow:hover {
-  opacity: 0.6;
+  opacity: 0.55;
+
+  transform: translateY(-1px);
 }
+
+
+.hero__arrow:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   COUNTER
+   ========================================================= */
 
 .hero__counter {
   display: flex;
+
   align-items: center;
-  gap: 18px;
+
+  justify-content: center;
+
+  gap: clamp(10px, 2vw, 20px);
 
   color: #333;
 
-  font-size: 13px;
-  letter-spacing: 2px;
+  font-size: 12px;
+
+  letter-spacing: 0.18em;
+
+  white-space: nowrap;
 }
+
+
+/* =========================================================
+   COUNTER LINE
+   ========================================================= */
 
 .hero__line {
-  width: 90px;
+  width: clamp(40px, 8vw, 100px);
+
   height: 1px;
-  background: rgba(0, 0, 0, 0.3);
+
+  background: rgba(0, 0, 0, 0.28);
+
+  flex-shrink: 0;
 }
 
 
-/* =========================
-   Mobile
-========================= */
+/* =========================================================
+   LARGE DESKTOP
+   1440px+
+   ========================================================= */
 
-@media (max-width: 768px) {
+@media (min-width: 1440px) {
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero__content {
+    max-width: 900px;
+  }
+
   .hero__title {
-    font-size: 26px;
+    font-size: 56px;
+
+    max-width: 850px;
+  }
+
+  .hero__subtitle {
+    font-size: 15px;
+
+    max-width: 620px;
+  }
+
+  .hero__eyebrow {
+    font-size: 11px;
+
+    margin-bottom: 20px;
   }
 
   .hero__controls {
-    padding: 12px 20px;
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+}
+
+
+/* =========================================================
+   DESKTOP / LAPTOP
+   1025px - 1439px
+   ========================================================= */
+
+@media (min-width: 1025px) and (max-width: 1439px) {
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 4vw, 50px);
+  }
+
+}
+
+
+/* =========================================================
+   TABLET LANDSCAPE
+   769px - 1024px
+   ========================================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .hero {
+    min-height: 520px;
+  }
+
+  .hero__content {
+    width: 88%;
+
+    padding: 35px 20px;
+  }
+
+  .hero__title {
+    font-size: 42px;
+
+    max-width: 650px;
+  }
+
+  .hero__subtitle {
+    font-size: 14px;
+
+    max-width: 540px;
+  }
+
+  .hero__controls {
+    padding: 15px 28px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT
+   600px - 768px
+   ========================================================= */
+
+@media (min-width: 600px) and (max-width: 768px) {
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero__content {
+    width: 90%;
+
+    padding: 30px 20px;
+  }
+
+  .hero__eyebrow {
+    font-size: 9px;
+
+    letter-spacing: 0.18em;
+
+    margin-bottom: 14px;
+  }
+
+  .hero__title {
+    font-size: 36px;
+
+    max-width: 580px;
+  }
+
+  .hero__subtitle {
+    font-size: 13px;
+
+    max-width: 500px;
+
+    margin-top: 16px;
+  }
+
+  .hero__controls {
+    padding: 14px 22px;
+  }
+
+  .hero__arrow {
+    font-size: 17px;
+
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .hero__counter {
+    font-size: 11px;
+
+    gap: 12px;
+  }
+
+  .hero__line {
+    width: 55px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   376px - 599px
+   ========================================================= */
+
+@media (min-width: 376px) and (max-width: 599px) {
+
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero__slide {
+    background-position: center center;
+  }
+
+  .hero__content {
+    width: 92%;
+
+    padding: 25px 16px;
+  }
+
+  .hero__eyebrow {
+    font-size: 8px;
+
+    letter-spacing: 0.18em;
+
+    margin-bottom: 12px;
+  }
+
+  .hero__title {
+    font-size: 30px;
+
+    line-height: 1.18;
+
+    max-width: 95%;
+  }
+
+  .hero__subtitle {
+    font-size: 12px;
+
+    line-height: 1.65;
+
+    max-width: 90%;
+
+    margin-top: 14px;
+  }
+
+  .hero__controls {
+    padding: 12px 16px;
+  }
+
+  .hero__arrow {
+    font-size: 16px;
+
+    padding: 5px;
+
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .hero__counter {
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+
+    gap: 9px;
+  }
+
+  .hero__line {
+    width: 38px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   320px - 375px
+   ========================================================= */
+
+@media (max-width: 375px) {
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .hero__content {
+    width: 94%;
+
+    padding: 20px 12px;
+  }
+
+  .hero__eyebrow {
+    font-size: 7.5px;
+
+    letter-spacing: 0.15em;
+
+    margin-bottom: 10px;
+  }
+
+  .hero__title {
+    font-size: 26px;
+
+    line-height: 1.2;
+  }
+
+  .hero__subtitle {
+    font-size: 11.5px;
+
+    line-height: 1.6;
+
+    max-width: 95%;
+
+    margin-top: 12px;
+  }
+
+  .hero__controls {
+    padding: 10px 12px;
   }
 
   .hero__arrow {
     font-size: 15px;
+
+    min-width: 30px;
+    min-height: 30px;
   }
 
   .hero__counter {
-    font-size: 12px;
-    gap: 10px;
+    font-size: 9px;
+
+    gap: 7px;
   }
 
   .hero__line {
-    width: 40px;
+    width: 30px;
   }
+
 }
+
+
+/* =========================================================
+   VERY LARGE / ULTRA-WIDE SCREENS
+   ========================================================= */
+
+@media (min-width: 1920px) {
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero__title {
+    font-size: 60px;
+
+    max-width: 900px;
+  }
+
+  .hero__subtitle {
+    font-size: 16px;
+
+    max-width: 680px;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.hero__arrow:focus-visible {
+  outline: 1px solid #4d5b3e;
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero__slide {
+    transition: none;
+
+    transform: none;
+  }
+
+}
+

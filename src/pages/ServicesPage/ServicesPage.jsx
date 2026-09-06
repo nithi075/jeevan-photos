@@ -6,6 +6,12 @@ import { ONEIRO_STEPS } from "../../data/content";
 import "./ServicesPage.css";
 
 // =========================
+// Scroll Animation Hook
+// =========================
+
+import useScrollReveal from "../../hooks/useScrollReveal";
+
+// =========================
 // Own Service Images
 // =========================
 
@@ -17,7 +23,6 @@ import coupleImage from "../../assets/services/couple.jpg";
 import maternityImage from "../../assets/services/maternity.jpg";
 import candidImage from "../../assets/services/candid.jpg";
 import familyImage from "../../assets/services/family.jpg";
-
 
 // =========================
 // Service Data
@@ -79,8 +84,11 @@ const SERVICES = [
   },
 ];
 
-
 export default function ServicesPage({ setPage }) {
+
+  // Scroll animation activate
+  useScrollReveal();
+
   return (
     <main className="services">
 
@@ -138,7 +146,9 @@ export default function ServicesPage({ setPage }) {
 
               {/* Text */}
 
-              <div className="services__block-text">
+              <div
+                className="services__block-text scroll-reveal-left"
+              >
 
                 <h2>
                   {service.title}
@@ -170,13 +180,13 @@ export default function ServicesPage({ setPage }) {
               <img
                 src={service.image}
                 alt={service.title}
-                className="services__block-image"
+                className="services__block-image scroll-reveal-image"
               />
 
 
               {/* Description */}
 
-              <p className="services__block-description">
+              <p className="services__block-description scroll-reveal">
                 {service.description}
               </p>
 
@@ -197,17 +207,20 @@ export default function ServicesPage({ setPage }) {
 
         <div className="services__oneiro-inner">
 
-          <h2 className="services__oneiro-heading">
+          <h2 className="services__oneiro-heading scroll-reveal-left">
             The ONEIRO Experience
           </h2>
 
           <div className="services__steps">
 
-            {ONEIRO_STEPS.map(([title, desc]) => (
+            {ONEIRO_STEPS.map(([title, desc], i) => (
 
               <div
                 key={title}
-                className="services__step"
+                className={`services__step scroll-reveal-right reveal-delay-${Math.min(
+                  i + 1,
+                  4
+                )}`}
               >
 
                 <div className="services__step-title">
@@ -233,7 +246,7 @@ export default function ServicesPage({ setPage }) {
           Booking CTA
       ========================= */}
 
-      <section className="services__book">
+      <section className="services__book scroll-reveal">
 
         <h2 className="services__book-heading">
           Book Your Photography Session
@@ -263,16 +276,19 @@ export default function ServicesPage({ setPage }) {
         <img
           src={candidImage}
           alt="Candid Photography"
+          className="scroll-reveal-image"
         />
 
         <img
           src={weddingImage}
           alt="Wedding Photography"
+          className="scroll-reveal-image reveal-delay-2"
         />
 
         <img
           src={coupleImage}
           alt="Couple Photography"
+          className="scroll-reveal-image reveal-delay-3"
         />
 
       </section>
