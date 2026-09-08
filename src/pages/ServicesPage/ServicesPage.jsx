@@ -1,15 +1,9 @@
 
 import React from "react";
+import { motion } from "framer-motion";
 import Btn from "../../components/Btn/Btn";
-import { GREEN } from "../../data/theme";
 import { ONEIRO_STEPS } from "../../data/content";
 import "./ServicesPage.css";
-
-// =========================
-// Scroll Animation Hook
-// =========================
-
-import useScrollReveal from "../../hooks/useScrollReveal";
 
 // =========================
 // Own Service Images
@@ -84,11 +78,215 @@ const SERVICES = [
   },
 ];
 
+// =========================
+// Animation Settings
+// =========================
+
+const viewport = {
+  once: true,
+  amount: 0.18,
+};
+
+// Hero content
+const heroTitle = {
+  hidden: {
+    opacity: 0,
+    y: 70,
+    scale: 0.94,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const heroText = {
+  hidden: {
+    opacity: 0,
+    x: 80,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.9,
+      delay: 0.25,
+      ease: "easeOut",
+    },
+  },
+};
+
+// Service text
+const serviceTextLeft = {
+  hidden: {
+    opacity: 0,
+    x: -80,
+    rotate: -2,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotate: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Service text alternate direction
+const serviceTextRight = {
+  hidden: {
+    opacity: 0,
+    x: 80,
+    rotate: 2,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotate: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Service image
+const serviceImageLeft = {
+  hidden: {
+    opacity: 0,
+    x: 90,
+    scale: 0.88,
+    rotate: 3,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const serviceImageRight = {
+  hidden: {
+    opacity: 0,
+    x: -90,
+    scale: 0.88,
+    rotate: -3,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Description
+const descriptionReveal = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      delay: 0.2,
+    },
+  },
+};
+
+// ONEIRO heading
+const oneiroHeading = {
+  hidden: {
+    opacity: 0,
+    x: -100,
+    rotate: -3,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotate: 0,
+    transition: {
+      duration: 0.9,
+      ease: "easeOut",
+    },
+  },
+};
+
+// ONEIRO step
+const stepReveal = {
+  hidden: {
+    opacity: 0,
+    x: 70,
+    scale: 0.9,
+  },
+  visible: (i) => ({
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: {
+      duration: 0.65,
+      delay: i * 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
+// CTA
+const ctaReveal = {
+  hidden: {
+    opacity: 0,
+    y: 80,
+    scale: 0.94,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Gallery
+const galleryReveal = {
+  hidden: {
+    opacity: 0,
+    y: 60,
+    scale: 0.88,
+  },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      delay: i * 0.15,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
 export default function ServicesPage({ setPage }) {
-
-  // Scroll animation activate
-  useScrollReveal();
-
   return (
     <main className="services">
 
@@ -98,27 +296,47 @@ export default function ServicesPage({ setPage }) {
 
       <section className="services__hero">
 
-        <img
+        <motion.img
           src={servicesHero}
           alt="Jeevan Fine Art Photography Services"
           className="services__hero-image"
+          initial={{
+            opacity: 0,
+            scale: 1.12,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+          }}
+          transition={{
+            duration: 1.4,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         />
 
         <div className="services__hero-overlay" />
 
         <div className="services__hero-content">
 
-          <h1>
+          <motion.h1
+            variants={heroTitle}
+            initial="hidden"
+            animate="visible"
+          >
             Photography Services
             <br />
             in Coimbatore
-          </h1>
+          </motion.h1>
 
-          <p>
+          <motion.p
+            variants={heroText}
+            initial="hidden"
+            animate="visible"
+          >
             Wedding photography, reception photography, couple shoots,
             maternity portraits, candid photography, and family
             photoshoots — captured with a fine-art touch.
-          </p>
+          </motion.p>
 
         </div>
 
@@ -131,70 +349,155 @@ export default function ServicesPage({ setPage }) {
 
       <section className="services__list">
 
-        {SERVICES.map((service, i) => (
+        {SERVICES.map((service, i) => {
 
-          <article
-            key={service.title}
-            className={`services__block ${
-              i % 2 === 0
-                ? "services__block--green"
-                : "services__block--cream"
-            }`}
-          >
+          const isGreen = i % 2 === 0;
 
-            <div className="services__block-inner">
+          return (
+            <article
+              key={service.title}
+              className={`services__block ${
+                isGreen
+                  ? "services__block--green"
+                  : "services__block--cream"
+              }`}
+            >
 
-              {/* Text */}
+              <div className="services__block-inner">
 
-              <div
-                className="services__block-text scroll-reveal-left"
-              >
+                {/* =========================
+                    Text
+                ========================= */}
 
-                <h2>
-                  {service.title}
-                </h2>
-
-                <p className="services__block-blurb">
-                  {service.blurb}
-                </p>
-
-                <Btn
-                  onClick={() => setPage("contact")}
-                  style={
+                <motion.div
+                  className="services__block-text"
+                  variants={
                     i % 2 === 0
-                      ? {}
-                      : {
-                          background: GREEN,
-                          color: "#fff",
-                        }
+                      ? serviceTextLeft
+                      : serviceTextRight
                   }
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewport}
                 >
-                  View Portfolio
-                </Btn>
+
+                  <motion.h2
+                    initial={{
+                      opacity: 0,
+                      y: 30,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={viewport}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.1,
+                    }}
+                  >
+                    {service.title}
+                  </motion.h2>
+
+                  <motion.p
+                    className="services__block-blurb"
+                    initial={{
+                      opacity: 0,
+                      x: i % 2 === 0 ? -35 : 35,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    viewport={viewport}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.2,
+                    }}
+                  >
+                    {service.blurb}
+                  </motion.p>
+
+                  <motion.div
+                    whileHover={{
+                      y: -5,
+                      scale: 1.04,
+                    }}
+                    whileTap={{
+                      scale: 0.96,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 18,
+                    }}
+                    style={{
+                      display: "inline-block",
+                    }}
+                  >
+                    <Btn
+                      onClick={() => setPage("contact")}
+                      style={
+                        isGreen
+                          ? {}
+                          : {
+                              background: "#29574E",
+                              color: "#fff",
+                            }
+                      }
+                    >
+                      View Portfolio
+                    </Btn>
+                  </motion.div>
+
+                </motion.div>
+
+
+                {/* =========================
+                    Image
+                ========================= */}
+
+                <motion.img
+                  src={service.image}
+                  alt={service.title}
+                  className="services__block-image"
+                  variants={
+                    i % 2 === 0
+                      ? serviceImageLeft
+                      : serviceImageRight
+                  }
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewport}
+                  whileHover={{
+                    scale: 1.045,
+                    rotate: 0.5,
+                  }}
+                  transition={{
+                    duration: 0.4,
+                  }}
+                />
+
+
+                {/* =========================
+                    Description
+                ========================= */}
+
+                <motion.p
+                  className="services__block-description"
+                  variants={descriptionReveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewport}
+                >
+                  {service.description}
+                </motion.p>
 
               </div>
 
-
-              {/* Image */}
-
-              <img
-                src={service.image}
-                alt={service.title}
-                className="services__block-image scroll-reveal-image"
-              />
-
-
-              {/* Description */}
-
-              <p className="services__block-description scroll-reveal">
-                {service.description}
-              </p>
-
-            </div>
-
-          </article>
-
-        ))}
+            </article>
+          );
+        })}
 
       </section>
 
@@ -207,31 +510,77 @@ export default function ServicesPage({ setPage }) {
 
         <div className="services__oneiro-inner">
 
-          <h2 className="services__oneiro-heading scroll-reveal-left">
+          <motion.h2
+            className="services__oneiro-heading"
+            variants={oneiroHeading}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+          >
             The ONEIRO Experience
-          </h2>
+          </motion.h2>
+
 
           <div className="services__steps">
 
             {ONEIRO_STEPS.map(([title, desc], i) => (
 
-              <div
+              <motion.div
                 key={title}
-                className={`services__step scroll-reveal-right reveal-delay-${Math.min(
-                  i + 1,
-                  4
-                )}`}
+                className="services__step"
+                custom={i}
+                variants={stepReveal}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewport}
+                whileHover={{
+                  y: -8,
+                  scale: 1.025,
+                }}
+                transition={{
+                  duration: 0.3,
+                }}
               >
 
-                <div className="services__step-title">
+                <motion.div
+                  className="services__step-title"
+                  initial={{
+                    opacity: 0,
+                    x: -25,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={viewport}
+                  transition={{
+                    duration: 0.55,
+                    delay: i * 0.12 + 0.15,
+                  }}
+                >
                   {title}
-                </div>
+                </motion.div>
 
-                <div className="services__step-desc">
+                <motion.div
+                  className="services__step-desc"
+                  initial={{
+                    opacity: 0,
+                    x: 25,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={viewport}
+                  transition={{
+                    duration: 0.55,
+                    delay: i * 0.12 + 0.25,
+                  }}
+                >
                   {desc}
-                </div>
+                </motion.div>
 
-              </div>
+              </motion.div>
 
             ))}
 
@@ -246,25 +595,75 @@ export default function ServicesPage({ setPage }) {
           Booking CTA
       ========================= */}
 
-      <section className="services__book scroll-reveal">
+      <motion.section
+        className="services__book"
+        variants={ctaReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
 
-        <h2 className="services__book-heading">
+        <motion.h2
+          className="services__book-heading"
+          initial={{
+            opacity: 0,
+            y: 35,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={viewport}
+          transition={{
+            duration: 0.7,
+          }}
+        >
           Book Your Photography Session
           <br />
           in Coimbatore
-        </h2>
+        </motion.h2>
 
-        <p className="services__book-text">
+        <motion.p
+          className="services__book-text"
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={viewport}
+          transition={{
+            duration: 0.7,
+            delay: 0.15,
+          }}
+        >
           Have questions about packages, rates, availability, or
           custom photography requirements? Reach out at
           +91 99444 63204 to plan your session.
-        </p>
+        </motion.p>
 
-        <Btn onClick={() => setPage("contact")}>
-          Get in Touch
-        </Btn>
+        <motion.div
+          whileHover={{
+            scale: 1.06,
+            y: -5,
+          }}
+          whileTap={{
+            scale: 0.95,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 350,
+            damping: 18,
+          }}
+        >
+          <Btn onClick={() => setPage("contact")}>
+            Get in Touch
+          </Btn>
+        </motion.div>
 
-      </section>
+      </motion.section>
 
 
       {/* =========================
@@ -273,22 +672,55 @@ export default function ServicesPage({ setPage }) {
 
       <section className="services__gallery">
 
-        <img
+        <motion.img
           src={candidImage}
           alt="Candid Photography"
-          className="scroll-reveal-image"
+          custom={0}
+          variants={galleryReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          whileHover={{
+            scale: 1.06,
+            y: -8,
+          }}
+          transition={{
+            duration: 0.4,
+          }}
         />
 
-        <img
+        <motion.img
           src={weddingImage}
           alt="Wedding Photography"
-          className="scroll-reveal-image reveal-delay-2"
+          custom={1}
+          variants={galleryReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          whileHover={{
+            scale: 1.06,
+            y: -8,
+          }}
+          transition={{
+            duration: 0.4,
+          }}
         />
 
-        <img
+        <motion.img
           src={coupleImage}
           alt="Couple Photography"
-          className="scroll-reveal-image reveal-delay-3"
+          custom={2}
+          variants={galleryReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          whileHover={{
+            scale: 1.06,
+            y: -8,
+          }}
+          transition={{
+            duration: 0.4,
+          }}
         />
 
       </section>
