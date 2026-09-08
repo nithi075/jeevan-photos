@@ -1,0 +1,211 @@
+
+/* ==================================================
+   SPLASH SCREEN
+================================================== */
+
+.splash {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: #eeece3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 99999;
+
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+/* ==================================================
+   CONTENT
+================================================== */
+
+.splash__content {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==================================================
+   LOGO - RESPONSIVE
+================================================== */
+
+.splash__logo {
+  display: block;
+
+  width: clamp(120px, 16vw, 260px);
+  max-width: 70vw;
+  height: auto;
+
+  object-fit: contain;
+
+  animation: splashLogo 1.8s ease-in-out infinite;
+}
+
+
+/* ==================================================
+   LARGE DESKTOP
+   1440px+
+================================================== */
+
+@media (min-width: 1440px) {
+  .splash__logo {
+    width: 260px;
+  }
+}
+
+
+/* ==================================================
+   DESKTOP
+   1200px - 1439px
+================================================== */
+
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .splash__logo {
+    width: 230px;
+  }
+}
+
+
+/* ==================================================
+   LAPTOP
+   992px - 1199px
+================================================== */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .splash__logo {
+    width: 210px;
+  }
+}
+
+
+/* ==================================================
+   TABLET
+   768px - 991px
+================================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .splash {
+    padding: 30px;
+  }
+
+  .splash__logo {
+    width: 190px;
+  }
+}
+
+
+/* ==================================================
+   LARGE MOBILE
+   576px - 767px
+================================================== */
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .splash {
+    padding: 24px;
+  }
+
+  .splash__logo {
+    width: 170px;
+  }
+}
+
+
+/* ==================================================
+   MOBILE
+   400px - 575px
+================================================== */
+
+@media (min-width: 400px) and (max-width: 575px) {
+  .splash {
+    padding: 20px;
+  }
+
+  .splash__logo {
+    width: 150px;
+  }
+}
+
+
+/* ==================================================
+   SMALL MOBILE
+   350px - 399px
+================================================== */
+
+@media (min-width: 350px) and (max-width: 399px) {
+  .splash {
+    padding: 18px;
+  }
+
+  .splash__logo {
+    width: 140px;
+  }
+}
+
+
+/* ==================================================
+   VERY SMALL MOBILE
+   BELOW 350px
+================================================== */
+
+@media (max-width: 349px) {
+  .splash {
+    padding: 16px;
+  }
+
+  .splash__logo {
+    width: 125px;
+  }
+}
+
+
+/* ==================================================
+   LOGO ANIMATION
+================================================== */
+
+@keyframes splashLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__logo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+

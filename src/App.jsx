@@ -1,8 +1,10 @@
+
 import React, { useEffect, useState } from "react";
 
 import Header from "./components/Header/Header";
-
 import Footer from "./components/Footer/footer";
+import SplashScreen from "./components/SplashScreen/SplashScreen";
+
 import HomePage from "./pages/HomePage/HomePage";
 import AboutPage from "./pages/AboutPage/AboutPage";
 import StoriesPage from "./pages/StoriesPage/StoriesPage";
@@ -12,151 +14,124 @@ import ContactPage from "./pages/ContactPage/ContactPage";
 
 import "./App.css";
 
-
 export default function App() {
-
   const [page, setPage] = useState("home");
-
   const [selectedStoryId, setSelectedStoryId] = useState(null);
 
+  // ==================================================
+  // SPLASH SCREEN
+  // ==================================================
+
+  const [showSplash, setShowSplash] = useState(true);
 
   // ==================================================
-  // SCROLL TO TOP WHENEVER PAGE CHANGES
+  // SCROLL TO TOP WHEN PAGE / STORY CHANGES
   // ==================================================
 
   useEffect(() => {
-
     requestAnimationFrame(() => {
-
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: "instant",
+        behavior: "auto",
       });
-
     });
-
-  }, [page]);
-
+  }, [page, selectedStoryId]);
 
   // ==================================================
   // OPEN STORY DETAIL
   // ==================================================
 
   const openStory = (storyId) => {
-
     setSelectedStoryId(storyId);
-
     setPage("story-detail");
-
   };
 
+  // ==================================================
+  // SHOW SPLASH SCREEN
+  // ==================================================
+
+  if (showSplash) {
+    return (
+      <SplashScreen
+        onComplete={() => setShowSplash(false)}
+      />
+    );
+  }
+
+  // ==================================================
+  // MAIN WEBSITE
+  // ==================================================
 
   return (
     <div className="app">
-
       <div className="app__page-wrap">
 
-        {/* ==================================================
-            HEADER
-        ================================================== */}
+        {/* HEADER */}
 
         <Header
           page={page}
           setPage={setPage}
         />
 
-
-        {/* ==================================================
-            HOME
-        ================================================== */}
+        {/* HOME */}
 
         {page === "home" && (
-
           <HomePage
             setPage={setPage}
             openStory={openStory}
           />
-
         )}
 
-
-        {/* ==================================================
-            ABOUT
-        ================================================== */}
+        {/* ABOUT */}
 
         {page === "about" && (
-
           <AboutPage
             setPage={setPage}
           />
-
         )}
 
-
-        {/* ==================================================
-            STORIES
-        ================================================== */}
+        {/* STORIES */}
 
         {page === "stories" && (
-
           <StoriesPage
             setPage={setPage}
             openStory={openStory}
           />
-
         )}
 
-
-        {/* ==================================================
-            STORY DETAIL
-        ================================================== */}
+        {/* STORY DETAIL */}
 
         {page === "story-detail" && (
-
           <StoryDetailPage
             storyId={selectedStoryId}
             setPage={setPage}
             openStory={openStory}
           />
-
         )}
 
-
-        {/* ==================================================
-            SERVICES
-        ================================================== */}
+        {/* SERVICES */}
 
         {page === "services" && (
-
           <ServicesPage
             setPage={setPage}
           />
-
         )}
 
-
-        {/* ==================================================
-            CONTACT
-        ================================================== */}
+        {/* CONTACT */}
 
         {page === "contact" && (
-
           <ContactPage
             setPage={setPage}
           />
-
         )}
 
       </div>
 
-
-      {/* ==================================================
-          FOOTER
-      ================================================== */}
+      {/* FOOTER */}
 
       <Footer />
-
     </div>
   );
 }
+
