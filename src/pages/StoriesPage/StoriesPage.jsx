@@ -1,17 +1,30 @@
 
 import React from "react";
+import { motion } from "framer-motion";
 import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
 import "./StoriesPage.css";
 
 // =========================
-// Own Story Images
+// Wedding Images
 // =========================
 
-// Wedding
-import weddingImage from "../../assets/wed.jpg";
+import wed1 from "../../assets/stories/wed1.jpg";
+import wed2 from "../../assets/stories/wed2.jpg";
+import wed3 from "../../assets/stories/wed3.jpg";
+import wed4 from "../../assets/stories/wed4.jpg";
+import wed5 from "../../assets/stories/wed5.jpg";
+import wed6 from "../../assets/stories/wed6.jpg";
+import wed7 from "../../assets/stories/wed7.jpg";
+import wed8 from "../../assets/stories/wed8.jpg";
+import wed9 from "../../assets/stories/wed9.jpg";
+import wed10 from "../../assets/stories/wed10.jpg";
+import wed11 from "../../assets/stories/wed11.jpg";
 
+// =========================
 // Reception
+// =========================
+
 import receptionImage from "../../assets/rec.jpg";
 
 // =========================
@@ -30,16 +43,48 @@ import couple9 from "../../assets/stories/couple9.jpg";
 import couple10 from "../../assets/stories/couple10.jpg";
 import couple11 from "../../assets/stories/couple11.jpg";
 
-// Maternity
-import maternityImage from "../../assets/mat.jpg";
+// =========================
+// Maternity Images
+// =========================
 
+import mat1 from "../../assets/stories/mat1.jpg";
+import mat2 from "../../assets/stories/mat2.jpg";
+import mat3 from "../../assets/stories/mat3.jpg";
+import mat4 from "../../assets/stories/mat4.jpg";
+import mat5 from "../../assets/stories/mat5.jpg";
+import mat6 from "../../assets/stories/mat6.jpg";
+import mat7 from "../../assets/stories/mat7.jpg";
+import mat8 from "../../assets/stories/mat8.jpg";
+import mat9 from "../../assets/stories/mat9.jpg";
+import mat10 from "../../assets/stories/mat10.jpg";
+import mat11 from "../../assets/stories/mat11.jpg";
+
+// =========================
 // Candid
+// =========================
+
 import candidImage from "../../assets/cand.jpg";
 
-// Family
-import familyImage from "../../assets/fam.jpg";
+// =========================
+// Family Images
+// =========================
 
+import fam1 from "../../assets/stories/fam1.jpg";
+import fam2 from "../../assets/stories/fam2.jpg";
+import fam3 from "../../assets/stories/fam3.jpg";
+import fam4 from "../../assets/stories/fam4.jpg";
+import fam5 from "../../assets/stories/fam5.jpg";
+import fam6 from "../../assets/stories/fam6.jpg";
+import fam7 from "../../assets/stories/fam7.jpg";
+import fam8 from "../../assets/stories/fam8.jpg";
+import fam9 from "../../assets/stories/fam9.jpg";
+import fam10 from "../../assets/stories/fam10.jpg";
+import fam11 from "../../assets/stories/fam11.jpg";
+
+// =========================
 // Birthday
+// =========================
+
 import birthdayImage from "../../assets/birth.jpg";
 
 // =========================
@@ -47,39 +92,31 @@ import birthdayImage from "../../assets/birth.jpg";
 // =========================
 
 export const STORIES = [
-  // =========================
-  // Wedding
-  // =========================
-
   {
     id: "wedding",
     title: "Wedding Photography",
     tags: "Wedding / Photography / Coimbatore",
-    image: weddingImage,
-
+    image: wed1,
     gallery: [
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
-      weddingImage,
+      wed1,
+      wed2,
+      wed3,
+      wed4,
+      wed5,
+      wed6,
+      wed7,
+      wed8,
+      wed9,
+      wed10,
+      wed11,
     ],
   },
-
-  // =========================
-  // Reception
-  // =========================
 
   {
     id: "reception",
     title: "Reception Photography",
     tags: "Reception / Photography / Candid",
     image: receptionImage,
-
     gallery: [
       receptionImage,
       receptionImage,
@@ -93,19 +130,11 @@ export const STORIES = [
     ],
   },
 
-  // =========================
-  // Couple
-  // =========================
-
   {
     id: "couple",
     title: "Couple Shoot",
     tags: "Couple / Romantic / Fine Art",
-
-    // First image shown on Stories card
     image: couple1,
-
-    // Couple detail page gallery
     gallery: [
       couple1,
       couple2,
@@ -121,39 +150,31 @@ export const STORIES = [
     ],
   },
 
-  // =========================
-  // Maternity
-  // =========================
-
   {
     id: "maternity",
     title: "Maternity Photography",
     tags: "Maternity / Portrait / Fine Art",
-    image: maternityImage,
-
+    image: mat1,
     gallery: [
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
-      maternityImage,
+      mat1,
+      mat2,
+      mat3,
+      mat4,
+      mat5,
+      mat6,
+      mat7,
+      mat8,
+      mat9,
+      mat10,
+      mat11,
     ],
   },
-
-  // =========================
-  // Candid
-  // =========================
 
   {
     id: "candid",
     title: "Coimbatore Best Candid Photography",
     tags: "Candid / Natural / Wedding",
     image: candidImage,
-
     gallery: [
       candidImage,
       candidImage,
@@ -166,40 +187,32 @@ export const STORIES = [
       candidImage,
     ],
   },
-
-  // =========================
-  // Family
-  // =========================
 
   {
     id: "family",
     title: "Family Photoshoot",
     tags: "Family / Portrait / Lifestyle",
-    image: familyImage,
-
+    image: fam1,
     gallery: [
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
-      familyImage,
+      fam1,
+      fam2,
+      fam3,
+      fam4,
+      fam5,
+      fam6,
+      fam7,
+      fam8,
+      fam9,
+      fam10,
+      fam11,
     ],
   },
-
-  // =========================
-  // Birthday
-  // =========================
 
   {
     id: "birthday",
     title: "Birthday Photoshoot",
     tags: "Birthday / Celebration / Candid",
     image: birthdayImage,
-
     gallery: [
       birthdayImage,
       birthdayImage,
@@ -215,8 +228,159 @@ export const STORIES = [
 ];
 
 // =========================
-// Stories Page
+// Animation Settings
 // =========================
+
+const viewport = {
+  once: true,
+  amount: 0.18,
+};
+
+// =========================
+// Hero
+// =========================
+
+const heroImageReveal = {
+  hidden: {
+    opacity: 0,
+    scale: 1.12,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 1.4,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const heroTitleReveal = {
+  hidden: {
+    opacity: 0,
+    y: 70,
+    rotate: -2,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const heroSubtitleReveal = {
+  hidden: {
+    opacity: 0,
+    x: 80,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.9,
+      delay: 0.2,
+      ease: "easeOut",
+    },
+  },
+};
+
+// =========================
+// Banner
+// =========================
+
+const bannerHeadingReveal = {
+  hidden: {
+    opacity: 0,
+    x: -80,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const bannerTextReveal = {
+  hidden: {
+    opacity: 0,
+    x: 70,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      delay: 0.15,
+    },
+  },
+};
+
+// =========================
+// Story Cards
+// =========================
+
+const cardVariants = {
+  hidden: (i) => {
+    const directions = [
+      { x: -70, y: 30, rotate: -2 },
+      { x: 0, y: 70, rotate: 2 },
+      { x: 70, y: 30, rotate: 2 },
+      { x: -60, y: 60, rotate: -2 },
+      { x: 60, y: 60, rotate: 2 },
+      { x: 0, y: 80, rotate: -2 },
+      { x: -70, y: 40, rotate: 2 },
+    ];
+
+    return {
+      opacity: 0,
+      ...directions[i % directions.length],
+      scale: 0.9,
+    };
+  },
+
+  visible: (i) => ({
+    opacity: 1,
+    x: 0,
+    y: 0,
+    rotate: 0,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      delay: (i % 3) * 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
+// =========================
+// CTA
+// =========================
+
+const ctaReveal = {
+  hidden: {
+    opacity: 0,
+    y: 80,
+    scale: 0.94,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function StoriesPage({ setPage, openStory }) {
   return (
@@ -226,31 +390,54 @@ export default function StoriesPage({ setPage, openStory }) {
           Stories Hero
       ========================= */}
 
-      <Hero
-        title="Photography Stories"
-        subtitle="Wedding photography, reception photography, couple shoots, maternity photography, candid moments, family portraits, and birthday celebrations captured beautifully across Coimbatore and beyond."
-        height={420}
-      />
+      <section className="stories__hero-motion">
+
+        <motion.div
+          variants={heroImageReveal}
+          initial="hidden"
+          animate="visible"
+        >
+          <Hero
+            title="Photography Stories"
+            subtitle="Wedding photography, reception photography, couple shoots, maternity photography, candid moments, family portraits, and birthday celebrations captured beautifully across Coimbatore and beyond."
+            height={420}
+          />
+        </motion.div>
+
+      </section>
+
 
       {/* =========================
           Banner
       ========================= */}
 
-      <div className="stories__banner">
+      <motion.div
+        className="stories__banner"
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
 
-        <h2 className="stories__banner-heading">
+        <motion.h2
+          className="stories__banner-heading"
+          variants={bannerHeadingReveal}
+        >
           Every Story Deserves to Be Remembered
-        </h2>
+        </motion.h2>
 
-        <p className="stories__banner-text">
+        <motion.p
+          className="stories__banner-text"
+          variants={bannerTextReveal}
+        >
           From beautiful wedding celebrations and elegant receptions
           to romantic couple sessions, maternity portraits, family
           photoshoots, birthdays, and genuine candid moments —
           every session is created to preserve emotions that last
           for a lifetime.
-        </p>
+        </motion.p>
 
-      </div>
+      </motion.div>
+
 
       {/* =========================
           Stories Grid
@@ -260,16 +447,33 @@ export default function StoriesPage({ setPage, openStory }) {
 
         <div className="stories__grid">
 
-          {STORIES.map((story) => (
+          {STORIES.map((story, i) => (
 
-            <button
+            <motion.button
               key={story.id}
               type="button"
               className="stories__card"
+              custom={i}
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewport}
               onClick={() => {
                 if (openStory) {
                   openStory(story.id);
                 }
+              }}
+              whileHover={{
+                y: -10,
+                scale: 1.025,
+              }}
+              whileTap={{
+                scale: 0.97,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 280,
+                damping: 20,
               }}
             >
 
@@ -277,33 +481,87 @@ export default function StoriesPage({ setPage, openStory }) {
                   Story Image
               ========================= */}
 
-              <div className="stories__image-wrap">
+              <motion.div
+                className="stories__image-wrap"
+                whileHover={{
+                  scale: 1.015,
+                }}
+                transition={{
+                  duration: 0.35,
+                }}
+              >
 
-                <img
+                <motion.img
                   src={story.image}
                   alt={story.title}
                   className="stories__image"
+                  initial={{
+                    scale: 1.1,
+                  }}
+                  whileInView={{
+                    scale: 1,
+                  }}
+                  viewport={viewport}
+                  whileHover={{
+                    scale: 1.08,
+                  }}
+                  transition={{
+                    duration: 0.6,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 />
 
-              </div>
+              </motion.div>
+
 
               {/* =========================
                   Story Title
               ========================= */}
 
-              <h4 className="stories__title">
+              <motion.h4
+                className="stories__title"
+                initial={{
+                  opacity: 0,
+                  y: 20,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={viewport}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.15,
+                }}
+              >
                 {story.title}
-              </h4>
+              </motion.h4>
+
 
               {/* =========================
                   Story Tags
               ========================= */}
 
-              <div className="stories__tags">
+              <motion.div
+                className="stories__tags"
+                initial={{
+                  opacity: 0,
+                  x: i % 2 === 0 ? -20 : 20,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={viewport}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.25,
+                }}
+              >
                 {story.tags}
-              </div>
+              </motion.div>
 
-            </button>
+            </motion.button>
 
           ))}
 
@@ -311,32 +569,111 @@ export default function StoriesPage({ setPage, openStory }) {
 
       </div>
 
+
       {/* =========================
           CTA
       ========================= */}
 
-      <div className="stories__cta">
+      <motion.div
+        className="stories__cta"
+        variants={ctaReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
 
-        <div>
+        <motion.div
+          initial={{
+            opacity: 0,
+            x: -60,
+          }}
+          whileInView={{
+            opacity: 1,
+            x: 0,
+          }}
+          viewport={viewport}
+          transition={{
+            duration: 0.8,
+          }}
+        >
 
-          <h3 className="stories__cta-heading">
+          <motion.h3
+            className="stories__cta-heading"
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={viewport}
+            transition={{
+              duration: 0.65,
+            }}
+          >
             Have a Story You Want Captured?
-          </h3>
+          </motion.h3>
 
-          <p className="stories__cta-text">
+          <motion.p
+            className="stories__cta-text"
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={viewport}
+            transition={{
+              duration: 0.65,
+              delay: 0.15,
+            }}
+          >
             Available for weddings, receptions, couple shoots,
             maternity sessions, family portraits, birthday
             celebrations, and candid photography in Coimbatore
             and across Tamil Nadu.
-          </p>
+          </motion.p>
 
-        </div>
+        </motion.div>
 
-        <Btn onClick={() => setPage("contact")}>
-          Inquire About a Shoot
-        </Btn>
 
-      </div>
+        {/* CTA Button */}
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            x: 60,
+            scale: 0.9,
+          }}
+          whileInView={{
+            opacity: 1,
+            x: 0,
+            scale: 1,
+          }}
+          viewport={viewport}
+          transition={{
+            duration: 0.75,
+            delay: 0.2,
+          }}
+          whileHover={{
+            scale: 1.06,
+            y: -5,
+          }}
+          whileTap={{
+            scale: 0.95,
+          }}
+        >
+
+          <Btn onClick={() => setPage("contact")}>
+            Inquire About a Shoot
+          </Btn>
+
+        </motion.div>
+
+      </motion.div>
 
     </div>
   );
