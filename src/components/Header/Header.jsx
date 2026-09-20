@@ -4,6 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { NAV } from "../../data/content";
 import "./Header.css";
 
+import logo from "../../assets/logo1.png";
+import logo2 from "../../assets/logo.png";
+
 export default function Header({ page, setPage }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -21,6 +24,7 @@ export default function Header({ page, setPage }) {
       opacity: 0,
       y: -35,
     },
+
     visible: {
       opacity: 1,
       y: 0,
@@ -40,6 +44,7 @@ export default function Header({ page, setPage }) {
       opacity: 0,
       x: -45,
     },
+
     visible: {
       opacity: 1,
       x: 0,
@@ -57,6 +62,7 @@ export default function Header({ page, setPage }) {
 
   const navContainerVariants = {
     hidden: {},
+
     visible: {
       transition: {
         staggerChildren: 0.08,
@@ -70,6 +76,7 @@ export default function Header({ page, setPage }) {
       opacity: 0,
       y: -18,
     },
+
     visible: {
       opacity: 1,
       y: 0,
@@ -158,7 +165,7 @@ export default function Header({ page, setPage }) {
       >
 
         {/* =========================
-            Logo
+            LOGO
         ========================= */}
 
         <motion.button
@@ -174,8 +181,23 @@ export default function Header({ page, setPage }) {
           whileTap={{
             scale: 0.96,
           }}
+          aria-label="Jeevan Fine Art Photography - Home"
         >
-          Jeevan Fine Art Photography
+
+          {/* DESKTOP LOGO */}
+          <img
+            src={logo}
+            alt="Jeevan Fine Art Photography"
+            className="site-header__logo-image site-header__logo-image--desktop"
+          />
+
+          {/* MOBILE LOGO */}
+          <img
+            src={logo2}
+            alt="Jeevan Fine Art Photography"
+            className="site-header__logo-image site-header__logo-image--mobile"
+          />
+
         </motion.button>
 
 
@@ -189,9 +211,7 @@ export default function Header({ page, setPage }) {
           initial="hidden"
           animate="visible"
         >
-
           {NAV.map((n) => (
-
             <motion.button
               type="button"
               key={n.id}
@@ -230,11 +250,8 @@ export default function Header({ page, setPage }) {
                   }}
                 />
               )}
-
             </motion.button>
-
           ))}
-
         </motion.nav>
 
 
@@ -296,9 +313,7 @@ export default function Header({ page, setPage }) {
       ================================================= */}
 
       <AnimatePresence>
-
         {menuOpen && (
-
           <motion.div
             className="mobile-menu mobile-menu--open"
             variants={mobileMenuVariants}
@@ -353,9 +368,7 @@ export default function Header({ page, setPage }) {
               initial="closed"
               animate="open"
             >
-
               {NAV.map((n) => (
-
                 <motion.button
                   type="button"
                   key={n.id}
@@ -390,11 +403,8 @@ export default function Header({ page, setPage }) {
                       }}
                     />
                   )}
-
                 </motion.button>
-
               ))}
-
             </motion.nav>
 
 
@@ -408,9 +418,7 @@ export default function Header({ page, setPage }) {
               animate="open"
             >
 
-              {/* =========================
-                  WHATSAPP
-              ========================= */}
+              {/* WHATSAPP */}
 
               <motion.a
                 href="https://wa.me/919944463204"
@@ -439,9 +447,7 @@ export default function Header({ page, setPage }) {
               </motion.a>
 
 
-              {/* =========================
-                  INSTAGRAM
-              ========================= */}
+              {/* INSTAGRAM */}
 
               <motion.a
                 href="https://www.instagram.com/jeevan_wedding"
@@ -493,9 +499,7 @@ export default function Header({ page, setPage }) {
               </motion.a>
 
 
-              {/* =========================
-                  YOUTUBE
-              ========================= */}
+              {/* YOUTUBE */}
 
               <motion.a
                 href="#youtube"
@@ -516,16 +520,14 @@ export default function Header({ page, setPage }) {
                   aria-hidden="true"
                 >
                   <path
-                    d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.9V8.1l6.3 3.9-6.3 3.9Z"
+                    d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a31 31 0 0 0 .5-5.8A31 31 0 0 0 23.5 6.2ZM9.6 15.9V8.1l6.3 3.9-6.3 3.9Z"
                     fill="currentColor"
                   />
                 </svg>
               </motion.a>
 
 
-              {/* =========================
-                  PINTEREST
-              ========================= */}
+              {/* PINTEREST */}
 
               <motion.a
                 href="#pinterest"
@@ -555,9 +557,7 @@ export default function Header({ page, setPage }) {
             </motion.div>
 
           </motion.div>
-
         )}
-
       </AnimatePresence>
     </>
   );

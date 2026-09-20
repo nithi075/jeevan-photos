@@ -1,7 +1,7 @@
 
 import React, { useEffect } from "react";
 import "./SplashScreen.css";
-import logo from "../../assets/logo.jpg";
+import logo from "../../assets/logo.png";
 
 export default function SplashScreen({ onComplete }) {
   useEffect(() => {

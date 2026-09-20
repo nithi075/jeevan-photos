@@ -13,15 +13,15 @@
 .contact__wrap {
   background: #eeece3;
 
-  padding: 90px 40px;
+  padding: 120px 70px;
 
   display: grid;
 
   grid-template-columns: 1fr 1fr;
 
-  gap: clamp(40px, 6vw, 75px);
+  gap: 90px;
 
-  width: min(100%, 1100px);
+  width: min(100%, 1400px);
 
   margin: 0 auto;
 
@@ -51,7 +51,7 @@
 
   width: 100%;
 
-  height: 500px;
+  height: 560px;
 
   object-fit: cover;
 
@@ -112,7 +112,7 @@
 
   font-weight: 400;
 
-  font-size: clamp(30px, 3.2vw, 40px);
+  font-size: clamp(36px, 3vw, 46px);
 
   line-height: 1.2;
 
@@ -150,7 +150,7 @@
 
   border-left: 2px solid#29564E;
 
-  font-size: 13px;
+  font-size: 14px;
 
   line-height: 1.6;
 
@@ -187,7 +187,7 @@
 
   box-sizing: border-box;
 
-  padding: 15px 16px;
+  padding: 16px 18px;
 
   border: 1px solid transparent;
 
@@ -251,7 +251,7 @@
 .contact__button {
   width: 100%;
 
-  padding: 15px 22px;
+  padding: 17px 24px;
 
   border: 1px solid#29564E;
 
@@ -263,7 +263,7 @@
 
   font-family: inherit;
 
-  font-size: 11px;
+  font-size: 12px;
 
   letter-spacing: 1.8px;
 
@@ -397,11 +397,11 @@
 @media (min-width: 1440px) {
 
   .contact__wrap {
-    padding: 110px 55px;
+    padding: 150px 80px;
 
-    gap: 90px;
+    gap: 110px;
 
-    width: min(100%, 1200px);
+    width: min(100%, 1500px);
   }
 
 
@@ -421,6 +421,64 @@
 
 }
 
+
+/* =========================================================
+   Extra Large Desktop
+   ========================================================= */
+
+@media (min-width: 1600px) {
+
+  .contact__wrap {
+    width: min(100%, 1600px);
+    padding: 165px 90px;
+    gap: 125px;
+  }
+
+  .contact__image {
+    height: 660px;
+  }
+
+  .contact__heading {
+    font-size: 52px;
+  }
+
+  .contact__text {
+    font-size: 15px;
+  }
+
+  .contact__input,
+  .contact__textarea {
+    padding: 18px 20px;
+    font-size: 14px;
+  }
+
+  .contact__textarea {
+    min-height: 165px;
+  }
+
+}
+
+@media (min-width: 1920px) {
+
+  .contact__wrap {
+    width: min(100%, 1750px);
+    padding: 190px 100px;
+    gap: 145px;
+  }
+
+  .contact__image {
+    height: 720px;
+  }
+
+  .contact__heading {
+    font-size: 58px;
+  }
+
+  .contact__text {
+    font-size: 16px;
+  }
+
+}
 
 /* =========================================================
    Laptop / Desktop
@@ -621,7 +679,7 @@
 .location__section {
   background: #eeece3;
 
-  padding: 90px 40px;
+  padding: 120px 70px;
 
   width: 100%;
 
@@ -630,7 +688,7 @@
 
 
 .location__content {
-  width: min(100%, 1100px);
+  width: min(100%, 1400px);
 
   margin: 0 auto;
 
@@ -638,7 +696,7 @@
 
   grid-template-columns: 1fr 1fr;
 
-  gap: clamp(40px, 6vw, 75px);
+  gap: 90px;
 
   align-items: center;
 }
@@ -682,7 +740,7 @@
 
   font-weight: 400;
 
-  font-size: clamp(30px, 3.2vw, 40px);
+  font-size: clamp(36px, 3vw, 46px);
 
   line-height: 1.2;
 
@@ -745,7 +803,7 @@
 
   width: 100%;
 
-  height: 500px;
+  height: 560px;
 
   border: 0;
 }
@@ -758,21 +816,21 @@
 @media (min-width: 1440px) {
 
   .location__section {
-    padding: 110px 55px;
+    padding: 140px 80px;
   }
 
   .location__content {
-    width: min(100%, 1200px);
+    width: min(100%, 1500px);
 
-    gap: 90px;
+    gap: 110px;
   }
 
   .location__map iframe {
-    height: 560px;
+    height: 620px;
   }
 
   .location__heading {
-    font-size: 44px;
+    font-size: 48px;
   }
 
   .location__text {
@@ -781,6 +839,60 @@
 
 }
 
+
+/* =========================================================
+   Extra Large Desktop
+   ========================================================= */
+
+@media (min-width: 1600px) {
+
+  .location__section {
+    padding: 165px 90px;
+  }
+
+  .location__content {
+    width: min(100%, 1600px);
+    gap: 125px;
+  }
+
+  .location__map iframe {
+    height: 660px;
+  }
+
+  .location__heading {
+    font-size: 52px;
+  }
+
+  .location__text {
+    font-size: 15px;
+  }
+
+}
+
+@media (min-width: 1920px) {
+
+  .location__section {
+    padding: 190px 100px;
+  }
+
+  .location__content {
+    width: min(100%, 1750px);
+    gap: 145px;
+  }
+
+  .location__map iframe {
+    height: 720px;
+  }
+
+  .location__heading {
+    font-size: 58px;
+  }
+
+  .location__text {
+    font-size: 16px;
+  }
+
+}
 
 /* =========================================================
    Laptop / Desktop

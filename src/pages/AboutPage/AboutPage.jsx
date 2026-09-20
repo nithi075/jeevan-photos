@@ -698,8 +698,8 @@ export default function AboutPage() {
           WHAT WE PHOTOGRAPH
       ===================================================== */}
 
-      <section className="about__services">
-
+      {/* <section className="about__services">
+{/* 
         <Reveal>
 
           <span className="about__eyebrow">
@@ -710,10 +710,10 @@ export default function AboutPage() {
             Stories we love to capture
           </h2>
 
-        </Reveal>
+        </Reveal> */}
 
 
-        <motion.div
+        {/* <motion.div
           className="about__services-grid"
 
           variants={staggerContainer}
@@ -823,9 +823,9 @@ export default function AboutPage() {
 
           </motion.div>
 
-        </motion.div>
+        </motion.div> */}
 
-      </section>
+      {/* </section> */} 
 
 
       {/* =====================================================
