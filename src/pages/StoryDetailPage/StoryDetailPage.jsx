@@ -1,6 +1,5 @@
-
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
 import { STORIES } from "../StoriesPage/StoriesPage";
@@ -23,6 +22,50 @@ export default function StoryDetailPage({
   // =========================
 
   const galleryImages = story.gallery || [story.image];
+
+  // =========================
+  // Lightbox
+  // =========================
+
+  const [activeIndex, setActiveIndex] = useState(null);
+  const total = galleryImages.length;
+
+  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+
+  const showNext = useCallback(
+    () => setActiveIndex((i) => (i === null ? i : (i + 1) % total)),
+    [total]
+  );
+
+  const showPrev = useCallback(
+    () => setActiveIndex((i) => (i === null ? i : (i - 1 + total) % total)),
+    [total]
+  );
+
+  // Story maarina lightbox close aaganum
+  useEffect(() => {
+    setActiveIndex(null);
+  }, [storyId]);
+
+  // Keyboard + scroll lock
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") showNext();
+      if (e.key === "ArrowLeft") showPrev();
+    };
+
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeIndex, closeLightbox, showNext, showPrev]);
 
   // =========================
   // Other Stories
@@ -244,7 +287,7 @@ export default function StoryDetailPage({
   };
 
   return (
-    <div>
+    <div className="story-detail">
 
       {/* =========================
           Detail Hero
@@ -319,6 +362,16 @@ export default function StoryDetailPage({
               transition={{
                 duration: 0.35,
               }}
+              onClick={() => setActiveIndex(index)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActiveIndex(index);
+                }
+              }}
+              aria-label={`Open ${story.title} image ${index + 1}`}
             >
 
               <motion.img
@@ -363,6 +416,16 @@ export default function StoryDetailPage({
               scale: 1.025,
               y: -5,
             }}
+            onClick={() => setActiveIndex(0)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActiveIndex(0);
+              }
+            }}
+            aria-label={`Open ${story.title} image 1`}
           >
 
             <motion.img
@@ -389,6 +452,16 @@ export default function StoryDetailPage({
               scale: 1.025,
               y: -5,
             }}
+            onClick={() => setActiveIndex(galleryImages[1] ? 1 : 0)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActiveIndex(galleryImages[1] ? 1 : 0);
+              }
+            }}
+            aria-label={`Open ${story.title} image 2`}
           >
 
             <motion.img
@@ -689,7 +762,89 @@ export default function StoryDetailPage({
 
       </motion.div>
 
+
+      {/* =========================
+          Lightbox
+      ========================= */}
+
+      <AnimatePresence>
+        {activeIndex !== null && (
+          <motion.div
+            className="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={closeLightbox}
+          >
+            <button
+              type="button"
+              className="lightbox__close"
+              aria-label="Close"
+              onClick={(e) => {
+                e.stopPropagation();
+                closeLightbox();
+              }}
+            >
+              ✕
+            </button>
+
+            <div className="lightbox__counter">
+              {activeIndex + 1} / {total}
+            </div>
+
+            {total > 1 && (
+              <button
+                type="button"
+                className="lightbox__nav lightbox__nav--prev"
+                aria-label="Previous image"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrev();
+                }}
+              >
+                ‹
+              </button>
+            )}
+
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeIndex}
+                className="lightbox__img"
+                src={galleryImages[activeIndex]}
+                alt={`${story.title} ${activeIndex + 1}`}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.5}
+                onDragEnd={(e, info) => {
+                  if (info.offset.x < -80) showNext();
+                  else if (info.offset.x > 80) showPrev();
+                }}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </AnimatePresence>
+
+            {total > 1 && (
+              <button
+                type="button"
+                className="lightbox__nav lightbox__nav--next"
+                aria-label="Next image"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNext();
+                }}
+              >
+                ›
+              </button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }
-

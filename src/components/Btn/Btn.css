@@ -1,10 +1,194 @@
+
+/* =========================================================
+   PREMIUM BUTTON — DESKTOP FIRST
+========================================================= */
+
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   background: #eeece3;
   color: #1c1c18;
-  border: none;
-  padding: 13px 26px;
+
+  border: 1px solid transparent;
+
+  padding: 15px 30px;
+
+  min-height: 48px;
+  box-sizing: border-box;
+
+  font-family: inherit;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+
   text-transform: uppercase;
+  text-decoration: none;
+
+  white-space: nowrap;
+
   cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.btn:hover {
+  background: #29564E;
+  color: #eeece3;
+
+  border-color: #eeece3;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.btn:focus-visible {
+  outline: 2px solid #29564E;
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP — 1440px+
+========================================================= */
+
+@media (min-width: 1440px) {
+
+  .btn {
+    padding: 16px 34px;
+
+    min-height: 50px;
+
+    font-size: 11px;
+
+    letter-spacing: 0.13em;
+  }
+}
+
+
+/* =========================================================
+   LARGE DESKTOP — 1600px+
+========================================================= */
+
+@media (min-width: 1600px) {
+
+  .btn {
+    padding: 17px 38px;
+
+    min-height: 52px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================================
+   ULTRA WIDE DESKTOP — 1920px+
+========================================================= */
+
+@media (min-width: 1920px) {
+
+  .btn {
+    padding: 18px 42px;
+
+    min-height: 54px;
+
+    font-size: 12px;
+
+    letter-spacing: 0.14em;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .btn {
+    padding: 14px 28px;
+
+    min-height: 46px;
+
+    font-size: 10.5px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .btn {
+    padding: 13px 25px;
+
+    min-height: 44px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .btn {
+    padding: 12px 22px;
+
+    min-height: 42px;
+
+    font-size: 9.5px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}
+

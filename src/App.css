@@ -1,19 +1,133 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap");
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  padding: 0;
+  min-width: 1024px;
+  background: #eeece3;
+  color: #1c1c18;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .app {
-  font-family: -apple-system, Helvetica, Arial, sans-serif;
-  color: #1c1c18;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
   background: #eeece3;
+  color: #1c1c18;
 }
 
 .app__page-wrap {
   position: relative;
+  width: 100%;
 }
+
+/* Main desktop content container */
+.app__container {
+  width: min(100% - 80px, 1440px);
+  margin: 0 auto;
+}
+
+/* Elegant display typography */
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+/* Desktop section spacing */
+.section {
+  width: 100%;
+  padding: 100px 0;
+}
+
+/* Prevent overly wide text */
+.text-content {
+  max-width: 760px;
+}
+
+/* Desktop-friendly headings */
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+}
+
+/* Large desktop screens */
+@media (min-width: 1440px) {
+  .app__container {
+    width: min(100% - 120px, 1520px);
+  }
+
+  .section {
+    padding: 120px 0;
+  }
+}
+
+/* Tablet / smaller desktop */
+@media (max-width: 1200px) {
+  body {
+    min-width: 0;
+  }
+
+  .app__container {
+    width: min(100% - 48px, 1100px);
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app__container {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
+

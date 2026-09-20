@@ -1,59 +1,504 @@
+
+/* =========================================================
+   FAQ SECTION — PREMIUM DESKTOP FIRST
+========================================================= */
+
 .faq {
   background: #eeece3;
-  padding: 70px 40px;
+
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  padding: 110px 70px;
+
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  gap: 60px;
-  max-width: 1100px;
-  margin: 0 auto;
+
+  gap: 100px;
+
+  align-items: start;
 }
+
+
+/* =========================================================
+   FAQ HEADING
+========================================================= */
 
 .faq__heading {
   font-family: "Playfair Display", Georgia, serif;
+
   font-weight: 400;
-  font-size: 30px;
+
+  font-size: clamp(36px, 3vw, 48px);
+
+  line-height: 1.12;
+
+  letter-spacing: -0.025em;
+
   color: #1c1c18;
-  margin-bottom: 14px;
+
+  margin: 0 0 18px;
 }
 
+
+/* =========================================================
+   FAQ TEXT
+========================================================= */
+
 .faq__text {
-  font-size: 14px;
+  font-size: 15px;
+
   color: #555;
-  line-height: 1.7;
+
+  line-height: 1.8;
+
+  max-width: 430px;
+
+  margin: 0;
 }
+
+
+/* =========================================================
+   FAQ ITEM
+========================================================= */
 
 .faq__item {
   border-top: 1px solid #cfcdc2;
-  padding: 18px 0;
+
+  padding: 22px 0;
+
+  transition:
+    border-color 0.3s ease,
+    padding-left 0.3s ease;
 }
+
+.faq__item:last-child {
+  border-bottom: 1px solid #cfcdc2;
+}
+
+
+/* =========================================================
+   FAQ QUESTION
+========================================================= */
 
 .faq__question {
   background: none;
+
   border: none;
+
   cursor: pointer;
+
   width: 100%;
+
+  padding: 0;
+
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
+
+  gap: 30px;
+
   text-align: left;
-  font-size: 15px;
+
+  font-size: 16px;
+
+  line-height: 1.5;
+
+  font-weight: 400;
+
   color: #1c1c18;
+
   font-family: inherit;
+
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease;
 }
+
+.faq__question:hover {
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   FAQ TOGGLE
+========================================================= */
 
 .faq__toggle {
-  font-size: 20px;
+  flex: 0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  font-size: 22px;
+
+  line-height: 1;
+
+  font-weight: 300;
+
+  color: #29564E;
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.3s ease;
 }
+
+
+/* =========================================================
+   FAQ ANSWER
+========================================================= */
 
 .faq__answer {
-  font-size: 13px;
+  font-size: 14px;
+
   color: #555;
-  margin-top: 12px;
-  line-height: 1.7;
+
+  margin: 14px 45px 0 0;
+
+  line-height: 1.8;
+
+  max-width: 720px;
 }
 
-@media (max-width: 768px) {
+
+/* =========================================================
+   LARGE DESKTOP — 1440px+
+========================================================= */
+
+@media (min-width: 1440px) {
+
   .faq {
-    grid-template-columns: 1fr;
+    width: min(100%, 1500px);
+
+    padding: 135px 80px;
+
+    grid-template-columns: 0.78fr 1.22fr;
+
+    gap: 120px;
+  }
+
+  .faq__heading {
+    font-size: 52px;
+
+    max-width: 500px;
+  }
+
+  .faq__text {
+    font-size: 15px;
+
+    max-width: 450px;
+  }
+
+  .faq__item {
+    padding: 25px 0;
+  }
+
+  .faq__question {
+    font-size: 17px;
+  }
+
+  .faq__answer {
+    font-size: 14px;
+
+    line-height: 1.85;
   }
 }
+
+
+/* =========================================================
+   LARGE DESKTOP — 1600px+
+========================================================= */
+
+@media (min-width: 1600px) {
+
+  .faq {
+    width: min(100%, 1650px);
+
+    padding: 150px 90px;
+
+    grid-template-columns: 0.75fr 1.25fr;
+
+    gap: 135px;
+  }
+
+  .faq__heading {
+    font-size: 58px;
+
+    max-width: 560px;
+  }
+
+  .faq__text {
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    max-width: 480px;
+  }
+
+  .faq__item {
+    padding: 27px 0;
+  }
+
+  .faq__question {
+    font-size: 18px;
+
+    gap: 40px;
+  }
+
+  .faq__toggle {
+    width: 34px;
+    height: 34px;
+
+    font-size: 24px;
+  }
+
+  .faq__answer {
+    font-size: 15px;
+
+    margin-top: 16px;
+  }
+}
+
+
+/* =========================================================
+   ULTRA WIDE DESKTOP — 1920px+
+========================================================= */
+
+@media (min-width: 1920px) {
+
+  .faq {
+    width: min(100%, 1800px);
+
+    padding: 175px 105px;
+
+    gap: 155px;
+  }
+
+  .faq__heading {
+    font-size: 64px;
+  }
+
+  .faq__text {
+    font-size: 16px;
+  }
+
+  .faq__item {
+    padding: 30px 0;
+  }
+
+  .faq__question {
+    font-size: 19px;
+  }
+
+  .faq__answer {
+    font-size: 15px;
+
+    line-height: 1.9;
+  }
+}
+
+
+/* =========================================================
+   LAPTOP / DESKTOP
+========================================================= */
+
+@media (min-width: 769px) and (max-width: 1439px) {
+
+  .faq {
+    width: min(100%, 1200px);
+
+    padding: 90px 55px;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 70px;
+  }
+
+  .faq__heading {
+    font-size: 40px;
+  }
+
+  .faq__text {
+    font-size: 14px;
+  }
+
+  .faq__question {
+    font-size: 15px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .faq {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    padding: 75px 35px;
+
+    gap: 50px;
+  }
+
+  .faq__heading {
+    font-size: 36px;
+  }
+
+  .faq__text {
+    max-width: 600px;
+
+    font-size: 14px;
+  }
+
+  .faq__item {
+    padding: 20px 0;
+  }
+
+  .faq__question {
+    font-size: 15px;
+  }
+
+  .faq__answer {
+    font-size: 13px;
+
+    margin-right: 35px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .faq {
+    padding: 60px 22px;
+
+    gap: 38px;
+  }
+
+  .faq__heading {
+    font-size: 32px;
+
+    margin-bottom: 14px;
+  }
+
+  .faq__text {
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+
+  .faq__item {
+    padding: 18px 0;
+  }
+
+  .faq__question {
+    font-size: 14px;
+
+    gap: 20px;
+  }
+
+  .faq__toggle {
+    font-size: 20px;
+  }
+
+  .faq__answer {
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-top: 11px;
+
+    margin-right: 25px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .faq {
+    padding: 50px 16px;
+
+    gap: 32px;
+  }
+
+  .faq__heading {
+    font-size: 28px;
+  }
+
+  .faq__text {
+    font-size: 12.5px;
+  }
+
+  .faq__question {
+    font-size: 13px;
+  }
+
+  .faq__toggle {
+    font-size: 19px;
+  }
+
+  .faq__answer {
+    font-size: 12px;
+
+    margin-right: 20px;
+  }
+}
+
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+
+  .faq {
+    padding: 45px 14px;
+  }
+
+  .faq__heading {
+    font-size: 26px;
+  }
+
+  .faq__question {
+    font-size: 12.5px;
+  }
+
+  .faq__answer {
+    font-size: 11.5px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .faq__item,
+  .faq__question,
+  .faq__toggle {
+    transition: none;
+  }
+}
+
