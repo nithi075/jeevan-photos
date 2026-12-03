@@ -8,58 +8,120 @@ import "./StoriesPage.css";
    WEDDING IMAGES
 ========================================================= */
 
-import wed1 from "../../assets/stories/wed1.jpg";
-import wed2 from "../../assets/stories/wed2.jpg";
-import wed3 from "../../assets/stories/wed3.jpg";
-import wed4 from "../../assets/stories/wed4.jpg";
-import wed5 from "../../assets/stories/wed5.jpg";
-import wed6 from "../../assets/stories/wed6.jpg";
-import wed7 from "../../assets/stories/wed7.jpg";
-import wed8 from "../../assets/stories/wed8.jpg";
-import wed9 from "../../assets/stories/wed9.jpg";
-import wed10 from "../../assets/stories/wed10.jpg";
-import wed11 from "../../assets/stories/wed11.jpg";
+import wed1 from "../../assets/stories/wedding/wed1.jpg";
+import wed2 from "../../assets/stories/wedding/wed2.jpg";
+import wed3 from "../../assets/stories/wedding/wed3.jpg";
+import wed4 from "../../assets/stories/wedding/wed4.jpg";
+import wed5 from "../../assets/stories/wedding/wed5.jpg";
+import wed6 from "../../assets/stories/wedding/wed6.jpg";
+import wed7 from "../../assets/stories/wedding/wed7.jpg";
+import wed8 from "../../assets/stories/wedding/wed8.jpg";
+import wed9 from "../../assets/stories/wedding/wed9.jpg";
+import wed10 from "../../assets/stories/wedding/wed10.jpg";
+import wed11 from "../../assets/stories/wedding/wed11.jpg";
+import wed12 from "../../assets/stories/wedding/wed12.jpg";
+import wed13 from "../../assets/stories/wedding/wed13.jpg";
+import wed14 from "../../assets/stories/wedding/wed14.jpg";
+import wed15 from "../../assets/stories/wedding/wed15.jpg";
+import wed16 from "../../assets/stories/wedding/wed16.jpg";
+import wed17 from "../../assets/stories/wedding/wed17.jpg";
+import wed18 from "../../assets/stories/wedding/wed18.jpg";
+import wed19 from "../../assets/stories/wedding/wed19.jpg";
+import wed20 from "../../assets/stories/wedding/wed20.jpg";
+import wed21 from "../../assets/stories/wedding/wed21.jpg";
+import wed22 from "../../assets/stories/wedding/wed22.jpg";
+import wed23 from "../../assets/stories/wedding/wed23.jpg";
+import wed24 from "../../assets/stories/wedding/wed24.jpg";
+import wed25 from "../../assets/stories/wedding/wed25.jpg";
+import wed26 from "../../assets/stories/wedding/wed26.jpg";
+import wed27 from "../../assets/stories/wedding/wed27.jpg";
+import wed28 from "../../assets/stories/wedding/wed28.jpg";
+import wed29 from "../../assets/stories/wedding/wed29.jpg";
 
 
 /* =========================================================
-   RECEPTION
+   RECEPTION IMAGES
 ========================================================= */
 
-import receptionImage from "../../assets/rec.jpg";
+import rec1 from "../../assets/stories/reception/rec1.jpg";
+import rec2 from "../../assets/stories/reception/rec2.jpg";
+import rec3 from "../../assets/stories/reception/rec3.jpg";
+import rec4 from "../../assets/stories/reception/rec4.jpg";
+import rec5 from "../../assets/stories/reception/rec5.jpg";
+import rec6 from "../../assets/stories/reception/rec6.jpg";
+import rec7 from "../../assets/stories/reception/rec7.jpg";
 
 
 /* =========================================================
    COUPLE IMAGES
 ========================================================= */
 
-import couple1 from "../../assets/stories/couple1.jpg";
-import couple2 from "../../assets/stories/couple2.jpg";
-import couple3 from "../../assets/stories/couple3.jpg";
-import couple4 from "../../assets/stories/couple4.jpg";
-import couple5 from "../../assets/stories/couple5.jpg";
-import couple6 from "../../assets/stories/couple6.jpg";
-import couple7 from "../../assets/stories/couple7.jpg";
-import couple8 from "../../assets/stories/couple8.jpg";
-import couple9 from "../../assets/stories/couple9.jpg";
-import couple10 from "../../assets/stories/couple10.jpg";
-import couple11 from "../../assets/stories/couple11.jpg";
+import couple1 from "../../assets/stories/couple shoots/couple1.jpg";
+import couple2 from "../../assets/stories/couple shoots/couple2.jpg";
+import couple3 from "../../assets/stories/couple shoots/couple3.jpg";
+import couple4 from "../../assets/stories/couple shoots/couple4.jpg";
+import couple5 from "../../assets/stories/couple shoots/couple5.jpg";
+import couple6 from "../../assets/stories/couple shoots/couple6.jpg";
+import couple7 from "../../assets/stories/couple shoots/couple7.jpg";
+import couple8 from "../../assets/stories/couple shoots/couple8.jpg";
+import couple9 from "../../assets/stories/couple shoots/couple9.jpg";
+import couple10 from "../../assets/stories/couple shoots/couple10.jpg";
+import couple11 from "../../assets/stories/couple shoots/couple11.jpg";
+import couple12 from "../../assets/stories/couple shoots/couple12.jpg";
+import couple13 from "../../assets/stories/couple shoots/couple13.jpg";
+import couple14 from "../../assets/stories/couple shoots/couple14.jpg";
+import couple15 from "../../assets/stories/couple shoots/couple15.jpg";
+import couple16 from "../../assets/stories/couple shoots/couple16.jpg";
+import couple17 from "../../assets/stories/couple shoots/couple17.jpg";
+import couple18 from "../../assets/stories/couple shoots/couple18.jpg";
+import couple19 from "../../assets/stories/couple shoots/couple19.jpg";
+import couple20 from "../../assets/stories/couple shoots/couple20.jpg";
+import couple21 from "../../assets/stories/couple shoots/couple21.jpg";
+import couple22 from "../../assets/stories/couple shoots/couple22.jpg";
+import couple23 from "../../assets/stories/couple shoots/couple23.jpg";
+import couple24 from "../../assets/stories/couple shoots/couple24.jpg";
+import couple25 from "../../assets/stories/couple shoots/couple25.jpg";
+import couple26 from "../../assets/stories/couple shoots/couple26.jpg";
+import couple27 from "../../assets/stories/couple shoots/couple27.jpg";
+import couple28 from "../../assets/stories/couple shoots/couple28.jpg";
+
+
+/* =========================================================
+   ENGAGEMENT IMAGES
+========================================================= */
+
+import eng1 from "../../assets/stories/engagement/eng1.jpg";
+import eng2 from "../../assets/stories/engagement/eng2.jpg";
+import eng3 from "../../assets/stories/engagement/eng3.jpg";
+import eng4 from "../../assets/stories/engagement/eng4.jpg";
+import eng5 from "../../assets/stories/engagement/eng5.jpg";
+import eng6 from "../../assets/stories/engagement/eng6.jpg";
+import eng7 from "../../assets/stories/engagement/eng7.jpg";
+import eng8 from "../../assets/stories/engagement/eng8.jpg";
+import eng9 from "../../assets/stories/engagement/eng9.jpg";
+import eng10 from "../../assets/stories/engagement/eng10.jpg";
+import eng11 from "../../assets/stories/engagement/eng11.jpg";
+import eng12 from "../../assets/stories/engagement/eng12.jpg";
+import eng13 from "../../assets/stories/engagement/eng13.jpg";
+import eng14 from "../../assets/stories/engagement/eng14.jpg";
+import eng15 from "../../assets/stories/engagement/eng15.jpg";
 
 
 /* =========================================================
    MATERNITY IMAGES
 ========================================================= */
 
-import mat1 from "../../assets/stories/mat1.jpg";
-import mat2 from "../../assets/stories/mat2.jpg";
-import mat3 from "../../assets/stories/mat3.jpg";
-import mat4 from "../../assets/stories/mat4.jpg";
-import mat5 from "../../assets/stories/mat5.jpg";
-import mat6 from "../../assets/stories/mat6.jpg";
-import mat7 from "../../assets/stories/mat7.jpg";
-import mat8 from "../../assets/stories/mat8.jpg";
-import mat9 from "../../assets/stories/mat9.jpg";
-import mat10 from "../../assets/stories/mat10.jpg";
-import mat11 from "../../assets/stories/mat11.jpg";
+import mat1 from "../../assets/stories/babyshower/mat1.jpg";
+import mat2 from "../../assets/stories/babyshower/mat2.jpg";
+import mat3 from "../../assets/stories/babyshower/mat3.jpg";
+import mat4 from "../../assets/stories/babyshower/mat4.jpg";
+import mat5 from "../../assets/stories/babyshower/mat5.jpg";
+import mat6 from "../../assets/stories/babyshower/mat6.jpg";
+import mat7 from "../../assets/stories/babyshower/mat7.jpg";
+import mat8 from "../../assets/stories/babyshower/mat8.jpg";
+import mat9 from "../../assets/stories/babyshower/mat9.jpg";
+import mat10 from "../../assets/stories/babyshower/mat10.jpg";
+import mat11 from "../../assets/stories/babyshower/mat11.jpg";
 
 
 /* =========================================================
@@ -73,24 +135,17 @@ import candidImage from "../../assets/cand.jpg";
    FAMILY IMAGES
 ========================================================= */
 
-import fam1 from "../../assets/stories/fam1.jpg";
-import fam2 from "../../assets/stories/fam2.jpg";
-import fam3 from "../../assets/stories/fam3.jpg";
-import fam4 from "../../assets/stories/fam4.jpg";
-import fam5 from "../../assets/stories/fam5.jpg";
-import fam6 from "../../assets/stories/fam6.jpg";
-import fam7 from "../../assets/stories/fam7.jpg";
-import fam8 from "../../assets/stories/fam8.jpg";
-import fam9 from "../../assets/stories/fam9.jpg";
-import fam10 from "../../assets/stories/fam10.jpg";
-import fam11 from "../../assets/stories/fam11.jpg";
-
-
-/* =========================================================
-   BIRTHDAY
-========================================================= */
-
-import birthdayImage from "../../assets/birth.jpg";
+import fam1 from "../../assets/stories/family/fam1.jpg";
+import fam2 from "../../assets/stories/family/fam2.jpg";
+import fam3 from "../../assets/stories/family/fam3.jpg";
+import fam4 from "../../assets/stories/family/fam4.jpg";
+import fam5 from "../../assets/stories/family/fam5.jpg";
+import fam6 from "../../assets/stories/family/fam6.jpg";
+import fam7 from "../../assets/stories/family/fam7.jpg";
+import fam8 from "../../assets/stories/family/fam8.jpg";
+import fam9 from "../../assets/stories/family/fam9.jpg";
+import fam10 from "../../assets/stories/family/fam10.jpg";
+import fam11 from "../../assets/stories/family/fam11.jpg";
 
 
 /* =========================================================
@@ -119,6 +174,24 @@ export const STORIES = [
       wed9,
       wed10,
       wed11,
+      wed12,
+      wed13,
+      wed14,
+      wed15,
+      wed16,
+      wed17,
+      wed18,
+      wed19,
+      wed20,
+      wed21,
+      wed22,
+      wed23,
+      wed24,
+      wed25,
+      wed26,
+      wed27,
+      wed28,
+      wed29,
     ],
   },
 
@@ -129,18 +202,16 @@ export const STORIES = [
 
     tags: "Reception / Photography / Candid",
 
-    image: receptionImage,
+    image: rec1,
 
     gallery: [
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
-      receptionImage,
+      rec1,
+      rec2,
+      rec3,
+      rec4,
+      rec5,
+      rec6,
+      rec7,
     ],
   },
 
@@ -165,6 +236,51 @@ export const STORIES = [
       couple9,
       couple10,
       couple11,
+      couple12,
+      couple13,
+      couple14,
+      couple15,
+      couple16,
+      couple17,
+      couple18,
+      couple19,
+      couple20,
+      couple21,
+      couple22,
+      couple23,
+      couple24,
+      couple25,
+      couple26,
+      couple27,
+      couple28,
+    ],
+  },
+
+  {
+    id: "engagement",
+
+    title: "Engagement Photography",
+
+    tags: "Engagement / Ceremony / Candid",
+
+    image: eng1,
+
+    gallery: [
+      eng1,
+      eng2,
+      eng3,
+      eng4,
+      eng5,
+      eng6,
+      eng7,
+      eng8,
+      eng9,
+      eng10,
+      eng11,
+      eng12,
+      eng13,
+      eng14,
+      eng15,
     ],
   },
 
@@ -237,30 +353,7 @@ export const STORIES = [
       fam11,
     ],
   },
-
-  {
-    id: "birthday",
-
-    title: "Birthday Photoshoot",
-
-    tags: "Birthday / Celebration / Candid",
-
-    image: birthdayImage,
-
-    gallery: [
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-      birthdayImage,
-    ],
-  },
 ];
-
 
 /* =========================================================
    VIEWPORT
@@ -449,10 +542,9 @@ export default function StoriesPage({
 
             subtitle="
               Wedding photography, reception photography,
-              couple shoots, maternity photography, candid
-              moments, family portraits, and birthday
-              celebrations captured beautifully across
-              Coimbatore and beyond.
+              couple shoots, engagement photography, maternity
+              photography, candid moments, and family portraits
+              captured beautifully across Coimbatore and beyond.
             "
 
             height={420}
@@ -492,8 +584,8 @@ export default function StoriesPage({
           variants={bannerTextReveal}
         >
           From beautiful wedding celebrations and elegant
-          receptions to romantic couple sessions, maternity
-          portraits, family photoshoots, birthdays, and genuine
+          receptions to romantic couple sessions, engagements,
+          maternity portraits, family photoshoots, and genuine
           candid moments — every session is created to preserve
           emotions that last for a lifetime.
         </motion.p>
@@ -762,9 +854,8 @@ export default function StoriesPage({
             }}
           >
             Available for weddings, receptions, couple shoots,
-            maternity sessions, family portraits, birthday
-            celebrations, and candid photography in Coimbatore
-            and across Tamil Nadu.
+            engagements, maternity sessions, family portraits, and
+            candid photography in Coimbatore and across Tamil Nadu.
           </motion.p>
 
         </motion.div>
