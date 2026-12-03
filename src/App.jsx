@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import Header from "./components/Header/Header";
@@ -115,6 +114,7 @@ export default function App() {
         {page === "services" && (
           <ServicesPage
             setPage={setPage}
+            openStory={openStory}
           />
         )}
 
@@ -134,4 +134,3 @@ export default function App() {
     </div>
   );
 }
-

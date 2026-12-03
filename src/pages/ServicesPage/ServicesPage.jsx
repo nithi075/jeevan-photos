@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import Btn from "../../components/Btn/Btn";
@@ -20,10 +19,13 @@ import familyImage from "../../assets/services/family.jpg";
 
 // =========================
 // Service Data
+// storyId = which story opens on "View Portfolio"
+// (must match the ids in StoriesPage STORIES)
 // =========================
 
 const SERVICES = [
   {
+    storyId: "wedding",
     title: "Wedding Photography",
     blurb:
       "Beautifully crafted wedding photography capturing every meaningful moment, emotion, and celebration throughout your special day.",
@@ -33,6 +35,7 @@ const SERVICES = [
   },
 
   {
+    storyId: "reception",
     title: "Reception Photography",
     blurb:
       "Elegant reception photography focused on celebrations, emotions, family moments, and unforgettable portraits.",
@@ -42,6 +45,7 @@ const SERVICES = [
   },
 
   {
+    storyId: "couple",
     title: "Couple Shoots",
     blurb:
       "Relaxed and romantic couple sessions styled around your unique story, personality, and connection.",
@@ -51,6 +55,7 @@ const SERVICES = [
   },
 
   {
+    storyId: "maternity",
     title: "Maternity Photography",
     blurb:
       "Elegant maternity portraits celebrating the beauty, emotion, and precious moments of your journey into parenthood.",
@@ -60,6 +65,7 @@ const SERVICES = [
   },
 
   {
+    storyId: "candid",
     title: "Candid Photography",
     blurb:
       "Coimbatore's best candid photography — genuine moments captured naturally without forced poses.",
@@ -69,6 +75,7 @@ const SERVICES = [
   },
 
   {
+    storyId: "family",
     title: "Family Photoshoot",
     blurb:
       "Natural and timeless family portraits that beautifully capture the love and connection between your loved ones.",
@@ -286,7 +293,23 @@ const galleryReveal = {
   }),
 };
 
-export default function ServicesPage({ setPage }) {
+export default function ServicesPage({ setPage, openStory }) {
+
+  // "View Portfolio" -> opens that service's story
+  const handlePortfolioClick = (storyId) => {
+
+    if (storyId && openStory) {
+
+      openStory(storyId);
+
+    } else {
+
+      setPage("stories");
+
+    }
+
+  };
+
   return (
     <main className="services">
 
@@ -436,7 +459,9 @@ export default function ServicesPage({ setPage }) {
                     }}
                   >
                     <Btn
-                      onClick={() => setPage("contact")}
+                      onClick={() =>
+                        handlePortfolioClick(service.storyId)
+                      }
                       style={
                         isGreen
                           ? {}
@@ -728,4 +753,3 @@ export default function ServicesPage({ setPage }) {
     </main>
   );
 }
-
