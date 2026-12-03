@@ -1,9 +1,76 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
 import { STORIES } from "../StoriesPage/StoriesPage";
 import "./StoryDetailPage.css";
+
+
+/* =========================================================
+   MASONRY HELPERS
+========================================================= */
+
+/* number of columns based on screen width */
+
+function useColumnCount() {
+
+  const get = () => {
+    if (typeof window === "undefined") return 3;
+    return window.innerWidth < 1100 ? 2 : 3;
+  };
+
+  const [count, setCount] = useState(get);
+
+  useEffect(() => {
+    const onResize = () => setCount(get());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  return count;
+}
+
+
+/* read natural image ratio so columns stay balanced */
+
+function useAspects(images) {
+
+  const [aspects, setAspects] = useState({});
+
+  useEffect(() => {
+
+    let cancelled = false;
+
+    images.forEach((src) => {
+
+      const img = new Image();
+
+      img.onload = () => {
+        if (cancelled) return;
+
+        setAspects((prev) =>
+          prev[src]
+            ? prev
+            : { ...prev, [src]: img.naturalWidth / img.naturalHeight }
+        );
+      };
+
+      img.src = src;
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [images]);
+
+  return aspects;
+}
+
 
 export default function StoryDetailPage({
   storyId,
@@ -19,9 +86,49 @@ export default function StoryDetailPage({
 
   // =========================
   // Gallery Images
+  // (duplicate images removed)
   // =========================
 
-  const galleryImages = story.gallery || [story.image];
+  const galleryImages = useMemo(
+    () => [...new Set(story.gallery || [story.image])],
+    [story]
+  );
+
+  // =========================
+  // Masonry Columns
+  // left-to-right, next image always goes
+  // into the shortest column
+  // =========================
+
+  const columnCount = useColumnCount();
+
+  const aspects = useAspects(galleryImages);
+
+  const columns = useMemo(() => {
+
+    const cols = Array.from({ length: columnCount }, () => ({
+      height: 0,
+      items: [],
+    }));
+
+    galleryImages.forEach((src, index) => {
+
+      const ratio = aspects[src] || 1.5;
+
+      let target = cols[0];
+
+      cols.forEach((c) => {
+        if (c.height < target.height - 0.001) target = c;
+      });
+
+      target.items.push({ src, index });
+
+      target.height += 1 / ratio;
+    });
+
+    return cols;
+
+  }, [galleryImages, aspects, columnCount]);
 
   // =========================
   // Lightbox
@@ -144,102 +251,6 @@ export default function StoryDetailPage({
   };
 
   // =========================
-  // Gallery Animation
-  // =========================
-
-  const galleryVariants = {
-    hidden: (index) => {
-      const directions = [
-        {
-          x: -70,
-          y: 40,
-          rotate: -3,
-        },
-        {
-          x: 70,
-          y: 20,
-          rotate: 3,
-        },
-        {
-          x: -40,
-          y: 70,
-          rotate: 2,
-        },
-        {
-          x: 50,
-          y: 60,
-          rotate: -2,
-        },
-      ];
-
-      return {
-        opacity: 0,
-        scale: 0.88,
-        ...directions[index % directions.length],
-      };
-    },
-
-    visible: (index) => ({
-      opacity: 1,
-      x: 0,
-      y: 0,
-      scale: 1,
-      rotate: 0,
-
-      transition: {
-        duration: 0.8,
-        delay: (index % 4) * 0.1,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    }),
-  };
-
-  // =========================
-  // Duo Image Animation
-  // =========================
-
-  const duoLeft = {
-    hidden: {
-      opacity: 0,
-      x: -90,
-      scale: 0.9,
-      rotate: -2,
-    },
-
-    visible: {
-      opacity: 1,
-      x: 0,
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 1,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const duoRight = {
-    hidden: {
-      opacity: 0,
-      x: 90,
-      scale: 0.9,
-      rotate: 2,
-    },
-
-    visible: {
-      opacity: 1,
-      x: 0,
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 1,
-        delay: 0.15,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  // =========================
   // More Stories
   // =========================
 
@@ -338,147 +349,58 @@ export default function StoryDetailPage({
 
 
       {/* =========================
-          Story Gallery
+          Story Gallery (Masonry)
       ========================= */}
 
       <div className="story-detail__gallery">
 
-        <div className="story-detail__grid">
+        <div
+          className="story-detail__masonry"
+          key={`${story.id}-${columnCount}`}
+        >
 
-          {galleryImages.map((image, index) => (
+          {columns.map((col, c) => (
 
-            <motion.div
-              key={`${story.id}-${index}`}
-              className="story-detail__grid-item"
-              custom={index}
-              variants={galleryVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              whileHover={{
-                scale: 1.035,
-                y: -6,
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-              onClick={() => setActiveIndex(index)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setActiveIndex(index);
-                }
-              }}
-              aria-label={`Open ${story.title} image ${index + 1}`}
-            >
+            <div className="story-detail__masonry-col" key={c}>
 
-              <motion.img
-                src={image}
-                alt={`${story.title} ${index + 1}`}
-                initial={{
-                  scale: 1.08,
-                }}
-                whileInView={{
-                  scale: 1,
-                }}
-                viewport={viewport}
-                whileHover={{
-                  scale: 1.07,
-                }}
-                transition={{
-                  duration: 0.55,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              />
+              {col.items.map(({ src, index }) => (
 
-            </motion.div>
+                <motion.div
+                  key={`${story.id}-${index}`}
+                  className="story-detail__piece"
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => setActiveIndex(index)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveIndex(index);
+                    }
+                  }}
+                  aria-label={`Open ${story.title} image ${index + 1}`}
+                >
+
+                  <img
+                    src={src}
+                    alt={`${story.title} ${index + 1}`}
+                    loading="lazy"
+                    draggable={false}
+                  />
+
+                </motion.div>
+
+              ))}
+
+            </div>
 
           ))}
-
-        </div>
-
-
-        {/* =========================
-            Large Duo Images
-        ========================= */}
-
-        <div className="story-detail__duo">
-
-          <motion.div
-            className="story-detail__duo-item"
-            variants={duoLeft}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            whileHover={{
-              scale: 1.025,
-              y: -5,
-            }}
-            onClick={() => setActiveIndex(0)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setActiveIndex(0);
-              }
-            }}
-            aria-label={`Open ${story.title} image 1`}
-          >
-
-            <motion.img
-              src={galleryImages[0]}
-              alt={story.title}
-              whileHover={{
-                scale: 1.05,
-              }}
-              transition={{
-                duration: 0.5,
-              }}
-            />
-
-          </motion.div>
-
-
-          <motion.div
-            className="story-detail__duo-item"
-            variants={duoRight}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            whileHover={{
-              scale: 1.025,
-              y: -5,
-            }}
-            onClick={() => setActiveIndex(galleryImages[1] ? 1 : 0)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setActiveIndex(galleryImages[1] ? 1 : 0);
-              }
-            }}
-            aria-label={`Open ${story.title} image 2`}
-          >
-
-            <motion.img
-              src={
-                galleryImages[1] ||
-                galleryImages[0]
-              }
-              alt={story.title}
-              whileHover={{
-                scale: 1.05,
-              }}
-              transition={{
-                duration: 0.5,
-              }}
-            />
-
-          </motion.div>
 
         </div>
 
