@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   motion,
@@ -9,10 +8,9 @@ import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
 import FAQ from "../../components/FAQ/FAQ";
 
-import {
-  CATEGORIES,
-  SERVICE_HOME_CARDS,
-} from "../../data/content";
+import { SERVICE_HOME_CARDS } from "../../data/content";
+
+import { STORIES } from "../StoriesPage/StoriesPage";
 
 import "./HomePage.css";
 
@@ -20,7 +18,36 @@ import aboutImage from "../../assets/about.png";
 
 
 // ==================================================
+// HOME CATEGORIES
+// Same 6 categories as the stories folders.
+// Image + story id are taken from STORIES, so when
+// you change images in StoriesPage this updates too.
+// ==================================================
+
+const HOME_CATEGORY_LIST = [
+  { id: "wedding", title: "Wedding" },
+  { id: "reception", title: "Reception" },
+  { id: "couple", title: "Couple Shoots" },
+  { id: "engagement", title: "Engagement" },
+  { id: "maternity", title: "Maternity" },
+  { id: "family", title: "Family" },
+];
+
+const HOME_CATEGORIES = HOME_CATEGORY_LIST.map((item) => {
+
+  const story = STORIES.find((s) => s.id === item.id);
+
+  return {
+    ...item,
+    image: story ? story.image : undefined,
+  };
+
+}).filter((item) => item.image);
+
+
+// ==================================================
 // STORY ID MAPPING
+// (used by the "View Portfolio" buttons in Services)
 // ==================================================
 
 const STORY_MAP = {
@@ -30,6 +57,10 @@ const STORY_MAP = {
   "Couple Shoots": "couple",
   "Couple Shoot": "couple",
 
+  "Engagement Photography": "engagement",
+  "Engagement Shoots": "engagement",
+  "Engagement Shoot": "engagement",
+
   "Maternity Photography": "maternity",
 
   "Candid Photography": "candid",
@@ -37,9 +68,6 @@ const STORY_MAP = {
 
   "Family Photography": "family",
   "Family Photoshoot": "family",
-
-  "Birthday Photography": "birthday",
-  "Birthday Photoshoot": "birthday",
 
   "Pre-Wedding Shoots": "couple",
 };
@@ -308,12 +336,21 @@ export default function HomePage({
 
 
   // ==================================================
-  // CATEGORY
+  // CATEGORY  ->  opens that category's story
+  // (Wedding click => Wedding story)
   // ==================================================
 
-  const handleCategoryClick = () => {
+  const handleCategoryClick = (storyId) => {
 
-    setPage("stories");
+    if (storyId && openStory) {
+
+      openStory(storyId);
+
+    } else {
+
+      setPage("stories");
+
+    }
 
   };
 
@@ -523,16 +560,16 @@ export default function HomePage({
           viewport={viewport}
         >
 
-          {CATEGORIES.map((category, index) => (
+          {HOME_CATEGORIES.map((category, index) => (
 
             <motion.button
-              key={category.title}
+              key={category.id}
 
               type="button"
 
               className="home__category"
 
-              onClick={handleCategoryClick}
+              onClick={() => handleCategoryClick(category.id)}
 
               aria-label={`View ${category.title} stories`}
 
@@ -1205,4 +1242,3 @@ export default function HomePage({
     </div>
   );
 }
-
