@@ -16,6 +16,23 @@ import "./HomePage.css";
 
 import aboutImage from "../../assets/about.png";
 
+import video1 from "../../assets/video1.mp4";
+import video2 from "../../assets/video2.mp4";
+import video3 from "../../assets/video3.mp4";
+import video4 from "../../assets/video4.mp4";
+
+
+// ==================================================
+// WEDDING VIDEOS
+// ==================================================
+
+const WEDDING_VIDEOS = [
+  { id: "v1", src: video1, label: "Wedding film 1" },
+  { id: "v2", src: video2, label: "Wedding film 2" },
+  { id: "v3", src: video3, label: "Wedding film 3" },
+  { id: "v4", src: video4, label: "Wedding film 4" },
+];
+
 
 // ==================================================
 // HOME CATEGORIES
@@ -807,6 +824,151 @@ export default function HomePage({
           />
 
         </motion.div>
+
+      </section>
+
+
+      {/* ==================================================
+          WEDDING VIDEOS
+          (below About, above Services)
+      ================================================== */}
+
+      <section className="home__videos">
+
+        <div className="home__videos-container">
+
+
+          {/* =========================
+              EYEBROW
+          ========================= */}
+
+          <motion.span
+            className="home__videos-eyebrow"
+
+            variants={fadeRight}
+
+            initial="hidden"
+
+            whileInView="visible"
+
+            viewport={{
+              once: true,
+              amount: 0.3,
+            }}
+          >
+            WEDDING FILMS
+          </motion.span>
+
+
+          {/* =========================
+              HEADING
+          ========================= */}
+
+          <motion.h2
+            className="home__videos-heading"
+
+            variants={fadeLeft}
+
+            initial="hidden"
+
+            whileInView="visible"
+
+            viewport={{
+              once: true,
+              amount: 0.3,
+            }}
+          >
+            Moments in Motion
+          </motion.h2>
+
+
+          {/* =========================
+              INTRO
+          ========================= */}
+
+          <motion.p
+            className="home__videos-intro"
+
+            variants={fadeUp}
+
+            initial="hidden"
+
+            whileInView="visible"
+
+            viewport={{
+              once: true,
+              amount: 0.3,
+            }}
+          >
+            A glimpse of the emotions, traditions, and
+            celebrations we have had the joy of capturing.
+          </motion.p>
+
+
+          {/* =========================
+              VIDEO GRID
+          ========================= */}
+
+          <motion.div
+            className="home__videos-grid"
+
+            variants={staggerMedium}
+
+            initial="hidden"
+
+            whileInView="visible"
+
+            viewport={{
+              once: true,
+              amount: 0.12,
+            }}
+          >
+
+            {WEDDING_VIDEOS.map((video) => (
+
+              <motion.div
+                key={video.id}
+
+                className="home__video-card"
+
+                variants={scaleReveal}
+
+                whileHover={{
+                  y: -6,
+                }}
+
+                transition={{
+                  duration: 0.35,
+                }}
+              >
+
+                <video
+                  className="home__video"
+
+                  src={video.src}
+
+                  aria-label={video.label}
+
+                  autoPlay
+
+                  controls
+
+                  muted
+
+                  loop
+
+                  playsInline
+
+                  preload="metadata"
+                />
+
+              </motion.div>
+
+            ))}
+
+          </motion.div>
+
+        </div>
 
       </section>
 

@@ -8,6 +8,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import Hero from "../../components/Hero/Hero";
 import Btn from "../../components/Btn/Btn";
 import { STORIES } from "../StoriesPage/StoriesPage";
+import video1 from "../../assets/video1.mp4";
+import video2 from "../../assets/video2.mp4";
+import video3 from "../../assets/video3.mp4";
+import video4 from "../../assets/video4.mp4";
 import "./StoryDetailPage.css";
 
 
@@ -89,10 +93,38 @@ export default function StoryDetailPage({
   // (duplicate images removed)
   // =========================
 
-  const galleryImages = useMemo(
-    () => [...new Set(story.gallery || [story.image])],
-    [story]
-  );
+  // Wedding videos are inserted between the photos.
+  // Other story galleries remain image-only.
+  const galleryItems = useMemo(() => {
+    const images = [...new Set(story.gallery || [story.image])].map((src, index) => ({
+      type: "image",
+      src,
+      id: `image-${index}`,
+    }));
+
+    if (story.id !== "wedding") return images;
+
+    const videos = [
+      { type: "video", src: video1, id: "wedding-video-1", label: "Wedding film 1" },
+      { type: "video", src: video2, id: "wedding-video-2", label: "Wedding film 2" },
+      { type: "video", src: video3, id: "wedding-video-3", label: "Wedding film 3" },
+      { type: "video", src: video4, id: "wedding-video-4", label: "Wedding film 4" },
+    ];
+
+    const result = [];
+    const insertAfter = [6, 13, 20, 27];
+
+    images.forEach((item, index) => {
+      result.push(item);
+      if (insertAfter.includes(index + 1) && videos.length) {
+        result.push(videos.shift());
+      }
+    });
+
+    // If the gallery has fewer images than expected, still include all videos.
+    result.push(...videos);
+    return result;
+  }, [story]);
 
   // =========================
   // Masonry Columns
@@ -102,7 +134,11 @@ export default function StoryDetailPage({
 
   const columnCount = useColumnCount();
 
-  const aspects = useAspects(galleryImages);
+  const galleryImageSources = useMemo(
+    () => galleryItems.filter((item) => item.type === "image").map((item) => item.src),
+    [galleryItems]
+  );
+  const aspects = useAspects(galleryImageSources);
 
   const columns = useMemo(() => {
 
@@ -111,9 +147,9 @@ export default function StoryDetailPage({
       items: [],
     }));
 
-    galleryImages.forEach((src, index) => {
+    galleryItems.forEach((item, index) => {
 
-      const ratio = aspects[src] || 1.5;
+      const ratio = item.type === "video" ? 16 / 9 : (aspects[item.src] || 1.5);
 
       let target = cols[0];
 
@@ -121,21 +157,21 @@ export default function StoryDetailPage({
         if (c.height < target.height - 0.001) target = c;
       });
 
-      target.items.push({ src, index });
+      target.items.push({ item, index });
 
       target.height += 1 / ratio;
     });
 
     return cols;
 
-  }, [galleryImages, aspects, columnCount]);
+  }, [galleryItems, aspects, columnCount]);
 
   // =========================
   // Lightbox
   // =========================
 
   const [activeIndex, setActiveIndex] = useState(null);
-  const total = galleryImages.length;
+  const total = galleryItems.length;
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
 
@@ -363,11 +399,11 @@ export default function StoryDetailPage({
 
             <div className="story-detail__masonry-col" key={c}>
 
-              {col.items.map(({ src, index }) => (
+              {col.items.map(({ item, index }) => (
 
                 <motion.div
-                  key={`${story.id}-${index}`}
-                  className="story-detail__piece"
+                  key={`${story.id}-${item.id}`}
+                  className={`story-detail__piece ${item.type === "video" ? "story-detail__piece--video" : ""}`}
                   initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
@@ -384,15 +420,36 @@ export default function StoryDetailPage({
                       setActiveIndex(index);
                     }
                   }}
-                  aria-label={`Open ${story.title} image ${index + 1}`}
+                  aria-label={`Open ${item.type === "video" ? item.label : `${story.title} image ${index + 1}`}`}
                 >
 
-                  <img
-                    src={src}
-                    alt={`${story.title} ${index + 1}`}
-                    loading="lazy"
-                    draggable={false}
-                  />
+                  {item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        display: "block",
+                        width: "100%",
+                        height: "auto",
+                        aspectRatio: "16 / 9",
+                        objectFit: "cover",
+                        borderRadius: "inherit",
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={`${story.title} ${index + 1}`}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  )}
 
                 </motion.div>
 
@@ -635,24 +692,43 @@ export default function StoryDetailPage({
             )}
 
             <AnimatePresence mode="wait">
-              <motion.img
-                key={activeIndex}
-                className="lightbox__img"
-                src={galleryImages[activeIndex]}
-                alt={`${story.title} ${activeIndex + 1}`}
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.5}
-                onDragEnd={(e, info) => {
-                  if (info.offset.x < -80) showNext();
-                  else if (info.offset.x > 80) showPrev();
-                }}
-                onClick={(e) => e.stopPropagation()}
-              />
+              {galleryItems[activeIndex]?.type === "video" ? (
+                <motion.video
+                  key={activeIndex}
+                  className="lightbox__img"
+                  src={galleryItems[activeIndex].src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ maxWidth: "90vw", maxHeight: "82vh", objectFit: "contain" }}
+                />
+              ) : (
+                <motion.img
+                  key={activeIndex}
+                  className="lightbox__img"
+                  src={galleryItems[activeIndex].src}
+                  alt={`${story.title} ${activeIndex + 1}`}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.5}
+                  onDragEnd={(e, info) => {
+                    if (info.offset.x < -80) showNext();
+                    else if (info.offset.x > 80) showPrev();
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                />
+              )}
             </AnimatePresence>
 
             {total > 1 && (
